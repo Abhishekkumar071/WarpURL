@@ -132,4 +132,19 @@
   .shadow-glow-lg { box-shadow: 0 0 40px rgba(14,165,233,0.4), 0 0 100px rgba(14,165,233,0.15); }
   .shadow-blue-sm { box-shadow: 0 4px 16px rgba(37,99,235,0.25); }
   .shadow-glass { box-shadow: 0 4px 24px rgba(37,99,235,0.08), 0 1px 4px rgba(15,23,42,0.04); }
+  .glass-interactive {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease;
+  }
+  .glass-interactive:hover {
+    transform: translateY(-3px);
+    border-color: rgba(14,165,233,0.45);
+    box-shadow: 0 18px 42px rgba(37,99,235,0.12), 0 0 24px rgba(14,165,233,0.12);
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, rgba(226,232,240,0.45) 25%, rgba(241,245,249,0.9) 50%, rgba(226,232,240,0.45) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
 }

@@ -1,7 +1,22 @@
 import axios from "axios";
 import toast from "react-hot-toast";
 
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+export const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+
+export function resolveFullShortUrl(shortCode) {
+  if (!shortCode) return "";
+  if (shortCode.startsWith("http://") || shortCode.startsWith("https://")) {
+    return shortCode;
+  }
+  const cleanBase = BASE_URL.replace(/\/+$/, "");
+  const cleanSlug = shortCode.replace(/^\/+/, "");
+  return `${cleanBase}/${cleanSlug}`;
+}
+
+export function extractShortSlug(shortUrlOrSlug) {
+  if (!shortUrlOrSlug) return "";
+  return shortUrlOrSlug.split("/").pop() || "";
+}
 
 const api = axios.create({
   baseURL: BASE_URL,
@@ -70,14 +85,34 @@ export const authAPI = {
   demoLogin: ()     => api.post("/api/auth/public/demo-login"),
 };
 
-/* ── URLs ────────────────────────────────────────────────────── */
+/* ── URLs & Analytics ────────────────────────────────────────── */
 export const urlAPI = {
-  shorten:      (originalUrl, customAlias) =>
-    api.post("/api/urls/shorten", { originalUrl, customAlias }),
-  getMyUrls:    ({ page = 0, size = 10, search = "", sort = "newest" } = {}) =>
+  shorten: (urlOrPayload, customAlias) => {
+    const payload =
+      typeof urlOrPayload === "string"
+        ? { originalUrl: urlOrPayload, customAlias }
+        : urlOrPayload;
+    return api.post("/api/urls/shorten", payload);
+  },
+  getMyUrls: ({ page = 0, size = 10, search = "", sort = "newest" } = {}) =>
     api.get("/api/urls/myurls", { params: { page, size, search, sort } }),
+  update: (shortCode, payload) =>
+    api.patch(`/api/urls/${shortCode}`, payload),
+  remove: (shortCode) =>
+    api.delete(`/api/urls/${shortCode}`),
+  getQrCode: (shortCode, format = "svg", size = 300) =>
+    api.get(`/api/urls/${shortCode}/qr`, {
+      params: { format, size },
+      responseType: format === "png" ? "blob" : "text",
+    }),
   getAnalytics: (shortCode, startDate, endDate) =>
     api.get(`/api/urls/analytics/${shortCode}`, { params: { startDate, endDate } }),
+  getAnalyticsSummary: (shortCode, params = {}) =>
+    api.get(`/api/urls/analytics/${shortCode}/summary`, { params }),
+  getOverviewAnalytics: (days = 30) =>
+    api.get("/api/urls/analytics/overview", { params: { days } }),
+  checkHealth: () =>
+    api.get("/actuator/health"),
 };
 
 export default api;
