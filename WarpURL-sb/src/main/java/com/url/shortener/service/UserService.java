@@ -33,24 +33,27 @@ public class UserService {
     private UrlMappingRepository urlMappingRepository;
     private ClickEventRepository clickEventRepository;
 
-    public User registerUser(User user){
+    public User registerUser(User user) {
+        if (userRepository.findByUsername(user.getUsername()).isPresent()) {
+            throw new IllegalArgumentException("Username '" + user.getUsername() + "' is already taken");
+        }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
 
-    public JwtAuthenticationResponse authenticateUser(LoginRequest loginRequest){
-        Authentication authentication=authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(loginRequest.getUsername(),loginRequest.getPassword())
+    public JwtAuthenticationResponse authenticateUser(LoginRequest loginRequest) {
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword())
         );
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        UserDetailsImpl userDetails=(UserDetailsImpl) authentication.getPrincipal();
-        String jwt=jwtUtils.generateToken(userDetails);
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        String jwt = jwtUtils.generateToken(userDetails);
         return new JwtAuthenticationResponse(jwt);
     }
 
-    public User findByUsername(String name){
+    public User findByUsername(String name) {
         return userRepository.findByUsername(name).orElseThrow(
-                ()->new UsernameNotFoundException("User not found with username: "+name)
+                () -> new UsernameNotFoundException("User not found with username: " + name)
         );
     }
 
@@ -66,7 +69,6 @@ public class UserService {
             return userRepository.save(newUser);
         });
 
-        // Seed demo links & analytics if none exist for demo user
         List<UrlMapping> existing = urlMappingRepository.findByUser(demoUser);
         if (existing.isEmpty()) {
             seedDemoData(demoUser);
@@ -79,11 +81,22 @@ public class UserService {
 
     private void seedDemoData(User demoUser) {
         String[][] demoLinks = {
-            {"https://github.com/Abhishekkumar071/WarpURL", "warp-gh"},
-            {"https://spring.io/projects/spring-boot", "spring-boot"},
-            {"https://react.dev", "react-docs"},
-            {"https://hub.docker.com", "docker-hub"}
+            {"https://github.com/Abhishekkumar071/WarpURL", "warp-gh", "WarpURL GitHub Repository"},
+            {"https://spring.io/projects/spring-boot", "spring-boot", "Spring Boot Official Docs"},
+            {"https://react.dev", "react-docs", "React Documentation"},
+            {"https://hub.docker.com", "docker-hub", "Docker Hub Registry"}
         };
+
+        String[][] clientProfiles = {
+            {"Mobile", "iOS", "Safari"},
+            {"Mobile", "Android", "Chrome"},
+            {"Desktop", "Windows", "Edge"},
+            {"Desktop", "macOS", "Chrome"},
+            {"Desktop", "Linux", "Firefox"},
+            {"Tablet", "iOS", "Safari"}
+        };
+
+        String[] referrers = {"Direct", "GitHub", "Twitter / X", "LinkedIn", "Google"};
 
         Random random = new Random();
         LocalDateTime now = LocalDateTime.now();
@@ -91,6 +104,7 @@ public class UserService {
         for (String[] link : demoLinks) {
             String originalUrl = link[0];
             String shortCode = link[1];
+            String title = link[2];
 
             if (urlMappingRepository.existsByShortUrl(shortCode)) {
                 shortCode = shortCode + "-" + (random.nextInt(900) + 100);
@@ -99,23 +113,30 @@ public class UserService {
             UrlMapping mapping = new UrlMapping();
             mapping.setOriginalUrl(originalUrl);
             mapping.setShortUrl(shortCode);
+            mapping.setTitle(title);
             mapping.setUser(demoUser);
             mapping.setCreatedDate(now.minusDays(7));
+            mapping.setActive(true);
+            mapping.setDeleted(false);
 
             UrlMapping savedMapping = urlMappingRepository.save(mapping);
 
             int totalClicks = 0;
-            // Seed click events across the last 7 days
             for (int dayOffset = 6; dayOffset >= 0; dayOffset--) {
-                int dailyClicks = random.nextInt(15) + 6; // 6 to 20 clicks
+                int dailyClicks = random.nextInt(15) + 6;
                 for (int c = 0; c < dailyClicks; c++) {
+                    String[] profile = clientProfiles[random.nextInt(clientProfiles.length)];
                     ClickEvent click = new ClickEvent();
                     click.setUrlMapping(savedMapping);
-                    LocalDateTime clickTime = now.minusDays(dayOffset)
+                    click.setClickDate(now.minusDays(dayOffset)
                             .withHour(random.nextInt(24))
                             .withMinute(random.nextInt(60))
-                            .withSecond(random.nextInt(60));
-                    click.setClickDate(clickTime);
+                            .withSecond(random.nextInt(60)));
+                    click.setDeviceType(profile[0]);
+                    click.setOs(profile[1]);
+                    click.setBrowser(profile[2]);
+                    click.setReferer(referrers[random.nextInt(referrers.length)]);
+                    click.setClientIp("203.0.113." + (random.nextInt(200) + 10));
                     clickEventRepository.save(click);
                     totalClicks++;
                 }
