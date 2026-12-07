@@ -11,12 +11,13 @@ import {
 import toast from "react-hot-toast";
 import { urlAPI, extractShortSlug, resolveFullShortUrl } from "../../api/client";
 import WarpSpinner from "./WarpSpinner";
+import TelemetryBadgeIcon from "./TelemetryBadgeIcon";
 import Button from "./Button";
 
 const PRESETS = [
-  { label: "7 Days", days: 7 },
-  { label: "14 Days", days: 14 },
-  { label: "30 Days", days: 30 },
+  { label: "7 days", days: 7 },
+  { label: "14 days", days: 14 },
+  { label: "30 days", days: 30 },
 ];
 
 const DIMENSION_TABS = [
@@ -26,26 +27,39 @@ const DIMENSION_TABS = [
   { key: "topReferrers", label: "Referrers", icon: Globe },
 ];
 
-const PIE_COLORS = ["#2563eb", "#0ea5e9", "#06b6d4", "#6366f1", "#10b981", "#f59e0b"];
+const PIE_COLORS = ["#D95D39", "#1E3A5F", "#2D6A4F", "#B45309", "#78716C", "#9E3B1E"];
 
 function CustomTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
   return (
-    <div
-      className="rounded-xl px-3.5 py-2.5 text-xs shadow-lg border"
-      style={{
-        background: "rgba(255,255,255,0.97)",
-        backdropFilter: "blur(12px)",
-        borderColor: "rgba(37,99,235,0.22)",
-        boxShadow: "0 8px 24px rgba(37,99,235,0.12)",
-      }}
-    >
-      <p className="text-slate-400 text-[10px] mb-0.5 font-display uppercase tracking-wider">{label}</p>
-      <p className="font-display font-bold text-lg text-warp-600 leading-none">
-        {payload[0].value} <span className="text-xs font-normal text-slate-400">clicks</span>
+    <div className="rounded-xl px-3 py-2 text-xs bg-white border border-paper-300 shadow-studio">
+      <p className="text-ink-500 text-[11px] mb-0.5">{label}</p>
+      <p className="font-mono-custom font-semibold text-sm text-ink-900">
+        {payload[0].value.toLocaleString()} {payload[0].value === 1 ? "visit" : "visits"}
       </p>
     </div>
   );
+}
+
+function buildLinkTakeaway(summary, periodClicks) {
+  if (!summary || periodClicks === 0) {
+    return "No visits recorded in this window yet. Share this link or its QR card to start measuring traffic.";
+  }
+  const topDevice = summary.devices?.[0];
+  const topBrowser = summary.browsers?.[0];
+  const topReferrer = summary.topReferrers?.[0];
+
+  const parts = [];
+  if (topDevice?.name) {
+    parts.push(`${Math.round(topDevice.percentage || 0)}% of visits came from ${topDevice.name}`);
+  }
+  if (topBrowser?.name) {
+    parts.push(`primarily on ${topBrowser.name}`);
+  }
+  if (topReferrer?.name) {
+    parts.push(`with ${topReferrer.name} leading referrals`);
+  }
+  return parts.length ? `${parts.join(", ")}.` : `${periodClicks.toLocaleString()} visits recorded in this window.`;
 }
 
 export default function AnalyticsModal({ url, onClose }) {
@@ -74,7 +88,7 @@ export default function AnalyticsModal({ url, onClose }) {
 
       setSummary(res);
 
-      // Fill missing days with 0 across selected window
+      // Fill missing days with 0
       const map = {};
       (res?.dailyClicks || []).forEach((r) => {
         if (r?.clickDate) map[r.clickDate] = Number(r.count || 0);
@@ -100,7 +114,9 @@ export default function AnalyticsModal({ url, onClose }) {
   }, [load]);
 
   useEffect(() => {
-    const h = (e) => { if (e.key === "Escape") onClose(); };
+    const h = (e) => {
+      if (e.key === "Escape") onClose();
+    };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [onClose]);
@@ -111,10 +127,10 @@ export default function AnalyticsModal({ url, onClose }) {
   const allTimeClicks = summary?.totalAllTimeClicks ?? url?.clickCount ?? 0;
 
   const statCards = [
-    { icon: MousePointer, label: "Period Clicks", value: periodClicks.toLocaleString(), accent: true },
-    { icon: TrendingUp, label: "All-Time Clicks", value: Number(allTimeClicks).toLocaleString() },
-    { icon: Calendar, label: "Daily Avg", value: avg },
-    { icon: BarChart2, label: "Peak Day", value: peak.toLocaleString() },
+    { icon: MousePointer, label: "Period visits", value: periodClicks.toLocaleString(), accent: true },
+    { icon: TrendingUp, label: "All-time visits", value: Number(allTimeClicks).toLocaleString() },
+    { icon: Calendar, label: "Daily average", value: avg },
+    { icon: BarChart2, label: "Best day", value: peak.toLocaleString() },
   ];
 
   const activeItems = useMemo(() => {
@@ -129,88 +145,89 @@ export default function AnalyticsModal({ url, onClose }) {
 
   const isExpired = Boolean(url?.expired);
   const isActive = (summary?.active ?? url?.active) !== false;
+  const takeaway = useMemo(() => buildLinkTakeaway(summary, periodClicks), [summary, periodClicks]);
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(15,23,42,0.5)", backdropFilter: "blur(10px)" }}
+      style={{ background: "rgba(28, 25, 23, 0.45)", backdropFilter: "blur(6px)" }}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-3xl overflow-hidden border animate-scale-in"
-        style={{
-          background: "rgba(255,255,255,0.97)",
-          backdropFilter: "blur(28px)",
-          borderColor: "rgba(37,99,235,0.18)",
-          boxShadow: "0 32px 80px rgba(37,99,235,0.16), 0 4px 16px rgba(15,23,42,0.08)",
-        }}
+        className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-[22px] bg-white border border-paper-200 shadow-studio-modal overflow-hidden animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-7 pt-6 pb-4 border-b border-slate-100 shrink-0">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center p-1.5 shrink-0"
-              style={{ background: "linear-gradient(135deg,#eff6ff,#dbeafe)", border: "1px solid #bfdbfe" }}
-            >
+        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-paper-200 shrink-0">
+          <div className="flex items-center gap-3.5 min-w-0 pr-3">
+            <div className="w-11 h-11 rounded-xl bg-paper-50 border border-paper-200 p-1.5 flex items-center justify-center shrink-0">
               <img
-                src="/images/3d/analytics-telemetry-3d.svg"
-                alt="Analytics Telemetry"
+                src="/images/studio/studio-insights-3d.svg"
+                alt="Link insights"
                 className="w-full h-full object-contain"
               />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="font-display font-bold text-xl text-slate-900 truncate">
-                  {summary?.title || url?.title || "Link Telemetry"}
-                </h2>
-                {isExpired ? (
-                  <span className="text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200">
-                    Expired
-                  </span>
-                ) : !isActive ? (
-                  <span className="text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200">
-                    Paused
-                  </span>
-                ) : (
-                  <span className="text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
-                    Live
-                  </span>
-                )}
-              </div>
+              <h2 className="text-lg font-bold text-ink-900 truncate">
+                {summary?.title || url?.title || `/${shortCode}`}
+              </h2>
+              {isExpired ? (
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-red-50 text-[#B91C1C] border border-red-200">
+                  Expired
+                </span>
+              ) : !isActive ? (
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-[#B45309] border border-amber-200">
+                  Paused
+                </span>
+              ) : (
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-sage-50 text-sage-600 border border-[#C6DFD1]">
+                  Live
+                </span>
+              )}
+            </div>
               <a
                 href={fullShortUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-warp-500 font-mono-custom hover:text-warp-700 inline-flex items-center gap-1 hover:underline truncate max-w-md"
+                className="text-xs font-mono-custom text-terracotta-600 hover:text-terracotta-700 inline-flex items-center gap-1 hover:underline truncate max-w-md mt-0.5"
               >
                 {fullShortUrl} <ExternalLink size={10} />
               </a>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-xl bg-slate-100 text-slate-400 hover:bg-red-50 hover:text-red-500 transition-colors shrink-0"
+            className="w-8 h-8 flex items-center justify-center rounded-lg text-ink-400 hover:bg-paper-100 hover:text-ink-900 transition-colors shrink-0"
           >
-            <X size={14} />
+            <X size={15} />
           </button>
         </div>
 
         {/* Scrollable Body */}
-        <div className="overflow-y-auto flex-1">
-          {/* Stat cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 px-7 pt-5">
+        <div className="overflow-y-auto flex-1 px-6 py-5 space-y-5">
+          {/* Natural-Language Insight Summary */}
+          <div className="rounded-xl bg-paper-50 border border-paper-200 px-4 py-3 text-[13px] text-ink-700 leading-relaxed">
+            {takeaway}
+          </div>
+
+          {/* KPI Stat Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {statCards.map(({ icon: Icon, label, value, accent }) => (
               <div
                 key={label}
-                className="flex flex-col gap-1 p-3.5 rounded-2xl border transition-all hover:border-warp-300"
-                style={{ background: "rgba(248,250,255,0.85)", borderColor: "rgba(203,213,225,0.55)" }}
+                className="flex flex-col gap-1.5 p-3.5 rounded-xl border border-paper-200 bg-paper-50/50"
               >
-                <div className="flex items-center justify-between text-[10px] font-display uppercase tracking-wider text-slate-400">
+                <div className="flex items-center justify-between text-xs text-ink-500">
                   <span>{label}</span>
-                  <Icon size={12} className={accent ? "text-warp-500" : "text-slate-400"} />
+                  <Icon size={13} className={accent ? "text-terracotta-500" : "text-ink-400"} />
                 </div>
-                <span className={`font-display font-bold text-2xl leading-none ${accent ? "text-warp-600" : "text-slate-800"}`}>
+                <span
+                  className={`font-mono-custom font-semibold text-2xl leading-none ${
+                    accent ? "text-terracotta-600" : "text-ink-900"
+                  }`}
+                >
                   {value}
                 </span>
               </div>
@@ -218,99 +235,94 @@ export default function AnalyticsModal({ url, onClose }) {
           </div>
 
           {/* Original URL */}
-          <div
-            className="mx-7 mt-4 px-3.5 py-2.5 rounded-xl border flex items-center gap-2 overflow-hidden"
-            style={{ background: "rgba(248,250,255,0.8)", borderColor: "rgba(203,213,225,0.5)" }}
-          >
-            <span className="text-[10px] text-warp-400 font-mono-custom shrink-0">↪ ORIGINAL</span>
-            <span className="text-xs text-slate-500 truncate" title={url?.originalUrl}>
+          <div className="px-3.5 py-2.5 rounded-xl border border-paper-200 bg-paper-50 flex items-center gap-2 overflow-hidden text-xs">
+            <span className="font-medium text-ink-500 shrink-0">Destination</span>
+            <span className="text-ink-400 shrink-0">→</span>
+            <span className="text-ink-700 truncate" title={url?.originalUrl}>
               {url?.originalUrl}
             </span>
           </div>
 
-          {/* Day presets */}
-          <div className="flex items-center gap-2 px-7 mt-4">
-            {PRESETS.map((p) => (
-              <button
-                key={p.days}
-                type="button"
-                onClick={() => setDays(p.days)}
-                className="font-display font-semibold text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-full border transition-all duration-200"
-                style={
-                  days === p.days
-                    ? { background: "linear-gradient(135deg,#2563eb,#0ea5e9)", color: "white", border: "none", boxShadow: "0 4px 12px rgba(37,99,235,0.3)" }
-                    : { background: "rgba(248,250,255,0.8)", borderColor: "rgba(203,213,225,0.5)", color: "#64748b" }
-                }
-              >
-                {p.label}
-              </button>
-            ))}
+          {/* Range Presets + Refresh */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-paper-100 border border-paper-200">
+              {PRESETS.map((p) => (
+                <button
+                  key={p.days}
+                  type="button"
+                  onClick={() => setDays(p.days)}
+                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    days === p.days
+                      ? "bg-white text-ink-900 shadow-sm border border-paper-200/80"
+                      : "text-ink-500 hover:text-ink-900"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
             <button
               type="button"
               onClick={load}
-              className={`ml-auto flex items-center gap-1.5 text-[11px] font-display font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full border text-slate-500 hover:text-warp-600 hover:border-warp-300 transition-colors ${loading ? "opacity-50" : ""}`}
               disabled={loading}
+              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-paper-300 bg-white text-ink-600 hover:bg-paper-100 hover:text-ink-900 transition-colors disabled:opacity-50"
             >
-              <RefreshCw size={11} className={loading ? "animate-spin" : ""} /> Refresh
+              <RefreshCw size={12} className={loading ? "animate-spin" : ""} /> Refresh
             </button>
           </div>
 
           {/* Area Chart */}
-          <div className="px-5 mt-4 h-56 flex items-center justify-center">
+          <div className="h-52 flex items-center justify-center rounded-xl border border-paper-200 bg-white p-3">
             {loading ? (
-              <div className="flex flex-col items-center gap-3 text-slate-400 text-sm">
-                <WarpSpinner size={44} /> Fetching analytics…
+              <div className="flex flex-col items-center gap-2.5 text-ink-500 text-xs">
+                <WarpSpinner size={28} /> Loading visits…
               </div>
             ) : data.length === 0 ? (
-              <div className="flex flex-col items-center gap-2 text-slate-400">
-                <span className="text-4xl">📭</span>
-                <p className="text-sm">No clicks in this period</p>
-              </div>
+              <p className="text-sm text-ink-500">No visits in this period</p>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data} margin={{ top: 8, right: 12, left: -24, bottom: 0 }}>
+                <AreaChart data={data} margin={{ top: 8, right: 10, left: -24, bottom: 0 }}>
                   <defs>
-                    <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.24} />
-                      <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0} />
+                    <linearGradient id="terracottaArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#D95D39" stopOpacity={0.22} />
+                      <stop offset="95%" stopColor="#D95D39" stopOpacity={0.01} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="4 4" stroke="rgba(148,163,184,0.14)" vertical={false} />
+                  <CartesianGrid strokeDasharray="4 4" stroke="#EAE5DC" vertical={false} />
                   <XAxis
                     dataKey="date"
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fontSize: 10, fill: "#94a3b8", fontFamily: "Space Mono" }}
+                    tick={{ fontSize: 10, fill: "#78716C", fontFamily: "JetBrains Mono" }}
                     interval={days > 14 ? 4 : 1}
                   />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
                     allowDecimals={false}
-                    tick={{ fontSize: 10, fill: "#94a3b8", fontFamily: "Space Mono" }}
+                    tick={{ fontSize: 10, fill: "#78716C", fontFamily: "JetBrains Mono" }}
                   />
                   <Tooltip content={<CustomTooltip />} />
                   <Area
                     type="monotone"
                     dataKey="clicks"
-                    stroke="#0ea5e9"
-                    strokeWidth={2.5}
-                    fill="url(#cg)"
-                    dot={{ fill: "#0ea5e9", r: 3, strokeWidth: 0 }}
-                    activeDot={{ r: 5, fill: "#2563eb", stroke: "white", strokeWidth: 2 }}
+                    stroke="#D95D39"
+                    strokeWidth={2.2}
+                    fill="url(#terracottaArea)"
+                    dot={{ fill: "#D95D39", r: 2.5, strokeWidth: 0 }}
+                    activeDot={{ r: 5, fill: "#1C1917", stroke: "#FFFFFF", strokeWidth: 2 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
             )}
           </div>
 
-          {/* 4-Dimension Telemetry Tabs + Donut & Bars */}
-          <div className="mx-7 mt-5 mb-6 rounded-2xl border border-slate-200/75 bg-slate-50/70 p-4">
+          {/* 4-Dimension Breakdown */}
+          <div className="rounded-xl border border-paper-200 bg-paper-50/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span className="text-[11px] font-display font-bold uppercase tracking-wider text-slate-500">
-                Audience & Client Breakdown
-              </span>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-semibold text-ink-900">Visitor breakdown</span>
+              <div className="flex flex-wrap items-center gap-1">
                 {DIMENSION_TABS.map((tab) => {
                   const Icon = tab.icon;
                   const active = activeDim === tab.key;
@@ -319,10 +331,10 @@ export default function AnalyticsModal({ url, onClose }) {
                       key={tab.key}
                       type="button"
                       onClick={() => setActiveDim(tab.key)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-display font-semibold uppercase tracking-wider transition-all ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
                         active
-                          ? "bg-warp-600 text-white shadow-sm"
-                          : "bg-white border border-slate-200 text-slate-500 hover:text-warp-600 hover:border-warp-300"
+                          ? "bg-ink-900 text-white"
+                          : "bg-white border border-paper-200 text-ink-600 hover:text-ink-900"
                       }`}
                     >
                       <Icon size={12} /> {tab.label}
@@ -333,8 +345,8 @@ export default function AnalyticsModal({ url, onClose }) {
             </div>
 
             {activeItems.length === 0 ? (
-              <div className="py-6 text-center text-xs text-slate-400">
-                No {DIMENSION_TABS.find((t) => t.key === activeDim)?.label.toLowerCase()} telemetry captured for this window yet.
+              <div className="py-6 text-center text-xs text-ink-500">
+                No {DIMENSION_TABS.find((t) => t.key === activeDim)?.label.toLowerCase()} data recorded in this period yet.
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 items-center">
@@ -348,18 +360,18 @@ export default function AnalyticsModal({ url, onClose }) {
                         cx="50%"
                         cy="50%"
                         innerRadius={36}
-                        outerRadius={60}
-                        paddingAngle={3}
+                        outerRadius={58}
+                        paddingAngle={2}
                       >
                         {activeItems.map((entry) => (
                           <Cell key={entry.name} fill={entry.color} />
                         ))}
                       </Pie>
                       <Tooltip
-                        formatter={(val, name) => [`${val} clicks`, name]}
+                        formatter={(val, name) => [`${val} visits`, name]}
                         contentStyle={{
                           borderRadius: "10px",
-                          borderColor: "rgba(37,99,235,0.2)",
+                          borderColor: "#DDD6CA",
                           fontSize: "12px",
                         }}
                       />
@@ -367,24 +379,25 @@ export default function AnalyticsModal({ url, onClose }) {
                   </ResponsiveContainer>
                 </div>
 
-                <div className="sm:col-span-3 space-y-2.5">
+                <div className="sm:col-span-3 space-y-2">
                   {activeItems.map((item) => (
-                    <div key={item.name}>
-                      <div className="flex items-center justify-between text-xs mb-1">
+                    <div key={item.name} className="rounded-xl px-2 py-1 -mx-2 hover:bg-white transition-colors">
+                      <div className="flex items-center justify-between text-xs mb-1.5 gap-2">
                         <div className="flex items-center gap-2 min-w-0">
+                          <TelemetryBadgeIcon name={item.name} />
                           <span
-                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            className="w-2 h-2 rounded-full shrink-0"
                             style={{ backgroundColor: item.color }}
                           />
-                          <span className="text-slate-700 font-medium truncate">{item.name}</span>
+                          <span className="text-ink-900 font-medium truncate">{item.name}</span>
                         </div>
-                        <span className="font-mono-custom text-[11px] text-slate-500 shrink-0">
+                        <span className="font-mono-custom text-[11px] text-ink-500 shrink-0">
                           {item.count.toLocaleString()} ({item.percentage.toFixed(1)}%)
                         </span>
                       </div>
-                      <div className="w-full h-1.5 rounded-full bg-slate-200/70 overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-paper-200 overflow-hidden">
                         <div
-                          className="h-full rounded-full transition-all duration-500"
+                          className="h-full rounded-full transition-all duration-300"
                           style={{
                             width: `${Math.max(item.percentage, item.count > 0 ? 4 : 0)}%`,
                             backgroundColor: item.color,
@@ -400,8 +413,10 @@ export default function AnalyticsModal({ url, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end gap-2.5 px-7 py-4 border-t border-slate-100 shrink-0 bg-white/80">
-          <Button variant="ghost" onClick={onClose} size="sm">Close</Button>
+        <div className="flex justify-end gap-2.5 px-6 py-4 border-t border-paper-200 shrink-0 bg-paper-50/70">
+          <Button variant="ghost" onClick={onClose} size="sm">
+            Close
+          </Button>
           <Button variant="secondary" onClick={load} loading={loading} size="sm">
             <RefreshCw size={12} /> Refresh
           </Button>
