@@ -1,17 +1,19 @@
 import { useState, useRef } from "react";
 
 /**
- * Interactive 3D perspective wrapper with cursor-driven tilt and soft spotlight sheen.
+ * Tactile 3D perspective card with subtle cursor tilt and warm sunlit sheen.
  */
 export default function TiltCard3D({
   children,
   className = "",
-  intensity = 8,
-  glowColor = "rgba(14,165,233,0.16)",
+  intensity = 6,
+  glowColor = "rgba(217, 93, 57, 0.12)",
   style = {},
 }) {
   const cardRef = useRef(null);
-  const [transform, setTransform] = useState("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)");
+  const [transform, setTransform] = useState(
+    "perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)"
+  );
   const [spot, setSpot] = useState({ x: 50, y: 50, visible: false });
 
   const handleMouseMove = (e) => {
@@ -22,12 +24,14 @@ export default function TiltCard3D({
     const py = (e.clientY - rect.top) / rect.height;
     const rx = ((0.5 - py) * intensity * 2).toFixed(2);
     const ry = ((px - 0.5) * intensity * 2).toFixed(2);
-    setTransform(`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.015,1.015,1.015)`);
+    setTransform(
+      `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.012,1.012,1.012)`
+    );
     setSpot({ x: Math.round(px * 100), y: Math.round(py * 100), visible: true });
   };
 
   const handleMouseLeave = () => {
-    setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)");
+    setTransform("perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)");
     setSpot((s) => ({ ...s, visible: false }));
   };
 
@@ -43,7 +47,7 @@ export default function TiltCard3D({
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-10"
         style={{
           opacity: spot.visible ? 1 : 0,
-          background: `radial-gradient(circle 220px at ${spot.x}% ${spot.y}%, ${glowColor}, transparent 75%)`,
+          background: `radial-gradient(circle 240px at ${spot.x}% ${spot.y}%, ${glowColor}, transparent 72%)`,
         }}
       />
       {children}

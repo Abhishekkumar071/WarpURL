@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AlertCircle } from "lucide-react";
 
 export default function Input({
   label,
@@ -12,18 +13,17 @@ export default function Input({
   autoComplete,
   ...props
 }) {
-  const [focused, setFocused] = useState(false);
   const [showPass, setShowPass] = useState(false);
   const inputType = type === "password" ? (showPass ? "text" : "password") : type;
 
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
+    <div className={`flex flex-col gap-1 ${className}`}>
       {label && <label className="label-xs">{label}</label>}
 
       <div className={`input-wrap ${error ? "err" : ""}`}>
         {Icon && (
-          <span className="text-slate-400 flex items-center shrink-0">
-            <Icon size={16} />
+          <span className="text-ink-400 flex items-center shrink-0">
+            <Icon size={15} />
           </span>
         )}
         <input
@@ -31,8 +31,6 @@ export default function Input({
           placeholder={placeholder}
           value={value}
           onChange={onChange}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
           autoComplete={autoComplete}
           className="input-field"
           {...props}
@@ -40,8 +38,8 @@ export default function Input({
         {type === "password" && (
           <button
             type="button"
-            onClick={() => setShowPass(!showPass)}
-            className="shrink-0 text-slate-400 hover:text-slate-600 transition-colors text-xs px-1"
+            onClick={() => setShowPass((v) => !v)}
+            className="shrink-0 text-ink-500 hover:text-ink-900 transition-colors text-xs font-medium px-1"
           >
             {showPass ? "Hide" : "Show"}
           </button>
@@ -49,8 +47,9 @@ export default function Input({
       </div>
 
       {error && (
-        <p className="flex items-center gap-1 text-red-500 text-[11px] font-medium">
-          <span>⚠</span> {error}
+        <p className="flex items-center gap-1.5 text-[#B91C1C] text-xs font-medium mt-0.5">
+          <AlertCircle size={12} className="shrink-0" />
+          <span>{error}</span>
         </p>
       )}
     </div>

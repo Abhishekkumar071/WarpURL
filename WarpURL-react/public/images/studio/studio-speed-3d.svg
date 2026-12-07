@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150" fill="none">
+  <defs>
+    <linearGradient id="sp-shadow" x1="25" y1="126" x2="155" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D6CEC2" stop-opacity="0.1" />
+      <stop offset="0.5" stop-color="#D6CEC2" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#D6CEC2" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="sp-cyl-terra" x1="36" y1="54" x2="72" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E66F4D" />
+      <stop offset="1" stop-color="#B94827" />
+    </linearGradient>
+    <linearGradient id="sp-cyl-sage" x1="106" y1="54" x2="144" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3C8263" />
+      <stop offset="1" stop-color="#1E4D38" />
+    </linearGradient>
+    <linearGradient id="sp-arch" x1="50" y1="24" x2="132" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7DFC2" />
+      <stop offset="0.5" stop-color="#D9A76A" />
+      <stop offset="1" stop-color="#B88346" />
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="90" cy="126" rx="64" ry="10" fill="url(#sp-shadow)" />
+
+  <!-- Travertine Base Slab -->
+  <path d="M28 96 L90 76 L152 96 L90 116 Z" fill="#F4F0E8" stroke="#DDD6CA" stroke-width="1.2" />
+  <path d="M28 96 L90 116 V122 L28 102 Z" fill="#E3DCD0" />
+  <path d="M90 116 L152 96 V102 L90 122 Z" fill="#D5CCB9" />
+
+  <!-- Left Terracotta Pillar -->
+  <rect x="42" y="54" width="30" height="46" rx="12" fill="url(#sp-cyl-terra)" />
+  <ellipse cx="57" cy="54" rx="15" ry="6" fill="#F08A6C" />
+
+  <!-- Right Sage Pillar -->
+  <rect x="108" y="54" width="30" height="46" rx="12" fill="url(#sp-cyl-sage)" />
+  <ellipse cx="123" cy="54" rx="15" ry="6" fill="#529C7B" />
+
+  <!-- Brushed Brass Arch Bridge -->
+  <path d="M57 54 C57 26, 123 26, 123 54" stroke="url(#sp-arch)" stroke-width="11" stroke-linecap="round" />
+  <path d="M57 54 C57 26, 123 26, 123 54" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+</svg>
