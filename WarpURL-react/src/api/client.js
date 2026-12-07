@@ -60,8 +60,10 @@ export const authAPI = {
 
 /* ── URLs ────────────────────────────────────────────────────── */
 export const urlAPI = {
-  shorten:      (originalUrl, customAlias)      => api.post("/api/urls/shorten", { originalUrl, customAlias }),
-  getMyUrls:    ()                               => api.get("/api/urls/myurls"),
+  shorten:      (originalUrl, customAlias) =>
+    api.post("/api/urls/shorten", { originalUrl, customAlias }),
+  getMyUrls:    ({ page = 0, size = 10, search = "", sort = "newest" } = {}) =>
+    api.get("/api/urls/myurls", { params: { page, size, search, sort } }),
   getAnalytics: (shortCode, startDate, endDate) =>
     api.get(`/api/urls/analytics/${shortCode}`, { params: { startDate, endDate } }),
 };

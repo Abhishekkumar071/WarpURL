@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Link2, Search, ArrowUpDown, RotateCcw, Zap } from "lucide-react";
+import { Link2, Search, ArrowUpDown, RotateCcw, Zap, ChevronLeft, ChevronRight } from "lucide-react";
 import toast from "react-hot-toast";
 import { urlAPI } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
@@ -18,14 +18,59 @@ export default function DashboardPage() {
   const [urlsLoading, setUrlsLoading] = useState(true);
   const [analyticsUrl, setAnalyticsUrl] = useState(null);
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sort, setSort] = useState("newest");
+  const [page, setPage] = useState(0);
+  const [size, setSize] = useState(10);
+  const [pageMeta, setPageMeta] = useState({
+    totalElements: 0,
+    totalPages: 0,
+    first: true,
+    last: true,
+    totalUserLinks: 0,
+    totalUserClicks: 0,
+  });
 
-  /* Fetch URLs */
+  /* Debounce search input (350ms) to protect rate limits & DB */
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+      setPage(0);
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  /* Fetch Paginated URLs */
   const fetchUrls = useCallback(async () => {
     setUrlsLoading(true);
     try {
-      const { data } = await urlAPI.getMyUrls();
-      setUrls(data || []);
+      const { data } = await urlAPI.getMyUrls({
+        page,
+        size,
+        search: debouncedSearch,
+        sort,
+      });
+      if (Array.isArray(data)) {
+        setUrls(data);
+        setPageMeta({
+          totalElements: data.length,
+          totalPages: data.length ? 1 : 0,
+          first: true,
+          last: true,
+          totalUserLinks: data.length,
+          totalUserClicks: data.reduce((s, u) => s + (u.clickCount || 0), 0),
+        });
+      } else {
+        setUrls(data?.content || []);
+        setPageMeta({
+          totalElements: data?.totalElements ?? 0,
+          totalPages: data?.totalPages ?? 0,
+          first: data?.first ?? true,
+          last: data?.last ?? true,
+          totalUserLinks: data?.totalUserLinks ?? 0,
+          totalUserClicks: data?.totalUserClicks ?? 0,
+        });
+      }
     } catch (err) {
       if (!err?.isRateLimited) {
         toast.error("Failed to load your links");
@@ -33,7 +78,7 @@ export default function DashboardPage() {
     } finally {
       setUrlsLoading(false);
     }
-  }, []);
+  }, [page, size, debouncedSearch, sort]);
 
   useEffect(() => { fetchUrls(); }, [fetchUrls]);
 
@@ -55,7 +100,24 @@ export default function DashboardPage() {
     setShortenLoading(true);
     try {
       const { data } = await urlAPI.shorten(trimmed, trimmedAlias || undefined);
-      setUrls((prev) => [data, ...prev]);
+      if (page === 0 && sort === "newest" && !debouncedSearch) {
+        setUrls((prev) => [data, ...prev].slice(0, size));
+        setPageMeta((prev) => {
+          const nextElements = prev.totalElements + 1;
+          return {
+            ...prev,
+            totalElements: nextElements,
+            totalUserLinks: prev.totalUserLinks + 1,
+            totalPages: Math.max(1, Math.ceil(nextElements / size)),
+            last: nextElements <= size,
+          };
+        });
+      } else {
+        setPage(0);
+        setSearch("");
+        setDebouncedSearch("");
+        setSort("newest");
+      }
       setLongUrl("");
       setCustomAlias("");
       toast.success("URL warped! ⚡", { duration: 3000 });
@@ -72,20 +134,16 @@ export default function DashboardPage() {
     }
   };
 
-  /* Filter + Sort */
-  const filtered = urls
-    .filter((u) =>
-      !search ||
-      u.originalUrl?.toLowerCase().includes(search.toLowerCase()) ||
-      u.shortUrl?.toLowerCase().includes(search.toLowerCase())
-    )
-    .sort((a, b) =>
-      sort === "clicks"
-        ? (b.clickCount || 0) - (a.clickCount || 0)
-        : new Date(b.createdDate || 0) - new Date(a.createdDate || 0)
-    );
+  /* Build smart page number range for pagination UI */
+  const getPageNumbers = () => {
+    const total = pageMeta.totalPages;
+    if (total <= 5) return Array.from({ length: total }, (_, i) => i);
+    const pages = new Set([0, total - 1, page - 1, page, page + 1]);
+    return [...pages].filter((p) => p >= 0 && p < total).sort((a, b) => a - b);
+  };
 
-  const totalClicks = urls.reduce((s, u) => s + (u.clickCount || 0), 0);
+  const startIdx = pageMeta.totalElements === 0 ? 0 : page * size + 1;
+  const endIdx = Math.min((page + 1) * size, pageMeta.totalElements);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -220,9 +278,14 @@ export default function DashboardPage() {
               }}
             >
               {[
-                ["Links Created", urls.length],
-                ["Total Clicks", totalClicks.toLocaleString()],
-                ["Avg per Link", urls.length ? Math.round(totalClicks / urls.length) : 0],
+                ["Links Created", pageMeta.totalUserLinks.toLocaleString()],
+                ["Total Clicks", pageMeta.totalUserClicks.toLocaleString()],
+                [
+                  "Avg per Link",
+                  pageMeta.totalUserLinks
+                    ? Math.round(pageMeta.totalUserClicks / pageMeta.totalUserLinks)
+                    : 0,
+                ],
               ].map(([k, v], i) => (
                 <div key={k} className="flex flex-col items-center px-7 py-3.5 border-r border-slate-200/60 last:border-r-0">
                   <span className="font-display font-bold text-2xl text-warp-600 leading-none">{v}</span>
@@ -241,7 +304,7 @@ export default function DashboardPage() {
               Your Links
               <span className="inline-flex items-center justify-center min-w-[26px] h-6 px-2 rounded-full text-xs font-bold text-white"
                 style={{ background: "linear-gradient(135deg,#2563eb,#0ea5e9)" }}>
-                {urls.length}
+                {pageMeta.totalElements}
               </span>
             </h2>
 
@@ -266,12 +329,29 @@ export default function DashboardPage() {
                 <ArrowUpDown size={12} className="text-slate-400" />
                 <select
                   value={sort}
-                  onChange={(e) => setSort(e.target.value)}
+                  onChange={(e) => { setSort(e.target.value); setPage(0); }}
                   className="text-sm bg-transparent border-none outline-none text-slate-600 cursor-pointer"
                   style={{ fontFamily: "DM Sans,sans-serif" }}
                 >
                   <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
                   <option value="clicks">Most clicks</option>
+                </select>
+              </div>
+
+              {/* Page Size */}
+              <div className="flex items-center gap-1.5 rounded-xl border px-3 py-2.5"
+                style={{ background: "rgba(255,255,255,0.85)", borderColor: "rgba(203,213,225,0.7)" }}>
+                <select
+                  value={size}
+                  onChange={(e) => { setSize(Number(e.target.value)); setPage(0); }}
+                  className="text-sm bg-transparent border-none outline-none text-slate-600 cursor-pointer"
+                  style={{ fontFamily: "DM Sans,sans-serif" }}
+                  aria-label="Links per page"
+                >
+                  <option value={10}>10 / page</option>
+                  <option value={20}>20 / page</option>
+                  <option value={50}>50 / page</option>
                 </select>
               </div>
 
@@ -293,21 +373,81 @@ export default function DashboardPage() {
               <WarpSpinner size={52} />
               <p className="text-sm">Loading your links…</p>
             </div>
-          ) : filtered.length === 0 ? (
+          ) : urls.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 py-20 text-slate-400">
-              <span className="text-5xl">{search ? "🔍" : "🚀"}</span>
-              {search
-                ? <><p className="text-sm">No links match "<strong className="text-slate-600">{search}</strong>"</p>
+              <span className="text-5xl">{debouncedSearch ? "🔍" : "🚀"}</span>
+              {debouncedSearch
+                ? <><p className="text-sm">No links match "<strong className="text-slate-600">{debouncedSearch}</strong>"</p>
                     <button onClick={() => setSearch("")} className="text-warp-500 text-sm hover:text-warp-700 underline underline-offset-2">Clear search</button></>
                 : <p className="text-sm">No links yet — warp your first URL above!</p>
               }
             </div>
           ) : (
-            <div className="flex flex-col gap-2.5">
-              {filtered.map((url, i) => (
-                <UrlCard key={url.id ?? url.shortUrl} url={url} index={i} onAnalytics={setAnalyticsUrl} />
-              ))}
-            </div>
+            <>
+              <div className="flex flex-col gap-2.5">
+                {urls.map((url, i) => (
+                  <UrlCard key={url.id ?? url.shortUrl} url={url} index={i} onAnalytics={setAnalyticsUrl} />
+                ))}
+              </div>
+
+              {/* Pagination Bar */}
+              {pageMeta.totalElements > 0 && (
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border px-4 py-3"
+                  style={{ background: "rgba(255,255,255,0.8)", borderColor: "rgba(203,213,225,0.6)" }}>
+                  <span className="text-xs text-slate-500 font-medium">
+                    Showing <strong className="text-slate-700">{startIdx}–{endIdx}</strong> of{" "}
+                    <strong className="text-slate-700">{pageMeta.totalElements}</strong> links
+                  </span>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setPage((p) => Math.max(0, p - 1))}
+                      disabled={pageMeta.first || urlsLoading}
+                      className="flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-warp-300 hover:text-warp-600 disabled:opacity-40 disabled:pointer-events-none transition-colors bg-white"
+                    >
+                      <ChevronLeft size={14} /> Prev
+                    </button>
+
+                    {getPageNumbers().map((pNum, idx, arr) => {
+                      const prevNum = arr[idx - 1];
+                      const showEllipsis = prevNum !== undefined && pNum - prevNum > 1;
+                      return (
+                        <span key={pNum} className="flex items-center gap-1.5">
+                          {showEllipsis && <span className="text-xs text-slate-400 px-1">…</span>}
+                          <button
+                            type="button"
+                            onClick={() => setPage(pNum)}
+                            disabled={urlsLoading}
+                            className={`min-w-[32px] h-8 rounded-xl text-xs font-semibold transition-all ${
+                              pNum === page
+                                ? "text-white shadow-sm"
+                                : "border bg-white text-slate-600 hover:border-warp-300 hover:text-warp-600"
+                            }`}
+                            style={
+                              pNum === page
+                                ? { background: "linear-gradient(135deg,#2563eb,#0ea5e9)" }
+                                : undefined
+                            }
+                          >
+                            {pNum + 1}
+                          </button>
+                        </span>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      onClick={() => setPage((p) => p + 1)}
+                      disabled={pageMeta.last || urlsLoading}
+                      className="flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-warp-300 hover:text-warp-600 disabled:opacity-40 disabled:pointer-events-none transition-colors bg-white"
+                    >
+                      Next <ChevronRight size={14} />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </section>
       </main>
