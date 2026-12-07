@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -34,16 +35,38 @@ public class UserService {
     private ClickEventRepository clickEventRepository;
 
     public User registerUser(User user) {
-        if (userRepository.findByUsername(user.getUsername()).isPresent()) {
-            throw new IllegalArgumentException("Username '" + user.getUsername() + "' is already taken");
+        String username = user.getUsername() != null ? user.getUsername().trim() : "";
+        String email = user.getEmail() != null ? user.getEmail().trim().toLowerCase() : "";
+        String rawPassword = user.getPassword() != null ? user.getPassword() : "";
+
+        if (username.length() < 3) {
+            throw new IllegalArgumentException("Username must be at least 3 characters");
         }
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        if (email.isEmpty() || !email.contains("@")) {
+            throw new IllegalArgumentException("Valid email address is required");
+        }
+        if (rawPassword.length() < 6) {
+            throw new IllegalArgumentException("Password must be at least 6 characters");
+        }
+        if (userRepository.existsByUsernameIgnoreCase(username)) {
+            throw new IllegalArgumentException("Username '" + username + "' is already taken");
+        }
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new IllegalArgumentException("Email '" + email + "' is already registered");
+        }
+
+        user.setUsername(username);
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(rawPassword));
         return userRepository.save(user);
     }
 
     public JwtAuthenticationResponse authenticateUser(LoginRequest loginRequest) {
+        String username = loginRequest.getUsername() != null ? loginRequest.getUsername().trim() : "";
+        String password = loginRequest.getPassword() != null ? loginRequest.getPassword() : "";
+
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword())
+                new UsernamePasswordAuthenticationToken(username, password)
         );
         SecurityContextHolder.getContext().setAuthentication(authentication);
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
@@ -60,17 +83,20 @@ public class UserService {
     @Transactional
     public JwtAuthenticationResponse loginAsDemoUser() {
         final String demoUsername = "demo_user";
-        User demoUser = userRepository.findByUsername(demoUsername).orElseGet(() -> {
-            User newUser = new User();
-            newUser.setUsername(demoUsername);
-            newUser.setEmail("demo@warpurl.com");
-            newUser.setPassword(passwordEncoder.encode("DemoUserPass@123!"));
-            newUser.setRole("ROLE_USER");
-            return userRepository.save(newUser);
-        });
+        final String demoEmail = "demo@warpurl.com";
 
-        List<UrlMapping> existing = urlMappingRepository.findByUser(demoUser);
-        if (existing.isEmpty()) {
+        User demoUser = userRepository.findByUsername(demoUsername)
+                .or(() -> userRepository.findByEmail(demoEmail))
+                .orElseGet(() -> {
+                    User newUser = new User();
+                    newUser.setUsername(demoUsername);
+                    newUser.setEmail(demoEmail);
+                    newUser.setPassword(passwordEncoder.encode("DemoUserPass@123!"));
+                    newUser.setRole("ROLE_USER");
+                    return userRepository.save(newUser);
+                });
+
+        if (urlMappingRepository.countByUser(demoUser) == 0) {
             seedDemoData(demoUser);
         }
 
@@ -100,14 +126,16 @@ public class UserService {
 
         Random random = new Random();
         LocalDateTime now = LocalDateTime.now();
+        List<UrlMapping> savedMappings = new ArrayList<>();
+        List<ClickEvent> clickBatch = new ArrayList<>();
 
         for (String[] link : demoLinks) {
             String originalUrl = link[0];
             String shortCode = link[1];
             String title = link[2];
 
-            if (urlMappingRepository.existsByShortUrl(shortCode)) {
-                shortCode = shortCode + "-" + (random.nextInt(900) + 100);
+            while (urlMappingRepository.existsByShortUrl(shortCode)) {
+                shortCode = link[1] + "-" + (random.nextInt(9000) + 1000);
             }
 
             UrlMapping mapping = new UrlMapping();
@@ -123,7 +151,7 @@ public class UserService {
 
             int totalClicks = 0;
             for (int dayOffset = 6; dayOffset >= 0; dayOffset--) {
-                int dailyClicks = random.nextInt(15) + 6;
+                int dailyClicks = random.nextInt(5) + 4; // 4 to 8 clicks/day -> ~160 batch rows total
                 for (int c = 0; c < dailyClicks; c++) {
                     String[] profile = clientProfiles[random.nextInt(clientProfiles.length)];
                     ClickEvent click = new ClickEvent();
@@ -137,13 +165,17 @@ public class UserService {
                     click.setBrowser(profile[2]);
                     click.setReferer(referrers[random.nextInt(referrers.length)]);
                     click.setClientIp("203.0.113." + (random.nextInt(200) + 10));
-                    clickEventRepository.save(click);
+                    clickBatch.add(click);
                     totalClicks++;
                 }
             }
 
             savedMapping.setClickCount(totalClicks);
-            urlMappingRepository.save(savedMapping);
+            savedMappings.add(savedMapping);
         }
+
+        // Batch persist click events and click counts to avoid N+1 round-trips on cloud DBs
+        clickEventRepository.saveAll(clickBatch);
+        urlMappingRepository.saveAll(savedMappings);
     }
 }
