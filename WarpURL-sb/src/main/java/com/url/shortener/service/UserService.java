@@ -10,6 +10,8 @@ import com.url.shortener.repository.UserRepository;
 import com.url.shortener.security.jwt.JwtAuthenticationResponse;
 import com.url.shortener.security.jwt.JwtUtils;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -17,13 +19,13 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+@Slf4j
 @Service
 @AllArgsConstructor
 public class UserService {
@@ -62,16 +64,16 @@ public class UserService {
     }
 
     public JwtAuthenticationResponse authenticateUser(LoginRequest loginRequest) {
-        String username = loginRequest.getUsername() != null ? loginRequest.getUsername().trim() : "";
+        String identifier = loginRequest.getUsername() != null ? loginRequest.getUsername().trim() : "";
         String password = loginRequest.getPassword() != null ? loginRequest.getPassword() : "";
 
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(username, password)
+                new UsernamePasswordAuthenticationToken(identifier, password)
         );
         SecurityContextHolder.getContext().setAuthentication(authentication);
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
         String jwt = jwtUtils.generateToken(userDetails);
-        return new JwtAuthenticationResponse(jwt);
+        return new JwtAuthenticationResponse(jwt, userDetails.getUsername(), userDetails.getEmail());
     }
 
     public User findByUsername(String name) {
@@ -80,7 +82,6 @@ public class UserService {
         );
     }
 
-    @Transactional
     public JwtAuthenticationResponse loginAsDemoUser() {
         final String demoUsername = "demo_user";
         final String demoEmail = "demo@warpurl.com";
@@ -93,16 +94,32 @@ public class UserService {
                     newUser.setEmail(demoEmail);
                     newUser.setPassword(passwordEncoder.encode("DemoUserPass@123!"));
                     newUser.setRole("ROLE_USER");
-                    return userRepository.save(newUser);
+                    try {
+                        return userRepository.save(newUser);
+                    } catch (DataIntegrityViolationException raceEx) {
+                        return userRepository.findByUsername(demoUsername)
+                                .or(() -> userRepository.findByEmail(demoEmail))
+                                .orElseThrow(() -> raceEx);
+                    }
                 });
 
-        if (urlMappingRepository.countByUser(demoUser) == 0) {
-            seedDemoData(demoUser);
+        if (demoUser.getRole() == null || demoUser.getRole().isBlank()) {
+            demoUser.setRole("ROLE_USER");
+            demoUser = userRepository.save(demoUser);
+        }
+
+        try {
+            if (urlMappingRepository.countByUser(demoUser) == 0) {
+                seedDemoData(demoUser);
+            }
+        } catch (Exception ex) {
+            log.warn("Demo data seeding encountered non-fatal issue for user '{}': {}",
+                    demoUser.getUsername(), ex.getMessage(), ex);
         }
 
         UserDetailsImpl userDetails = UserDetailsImpl.build(demoUser);
         String jwt = jwtUtils.generateToken(userDetails);
-        return new JwtAuthenticationResponse(jwt);
+        return new JwtAuthenticationResponse(jwt, demoUser.getUsername(), demoUser.getEmail());
     }
 
     private void seedDemoData(User demoUser) {
@@ -151,7 +168,7 @@ public class UserService {
 
             int totalClicks = 0;
             for (int dayOffset = 6; dayOffset >= 0; dayOffset--) {
-                int dailyClicks = random.nextInt(5) + 4; // 4 to 8 clicks/day -> ~160 batch rows total
+                int dailyClicks = random.nextInt(4) + 2; // 2 to 5 clicks/day -> ~90 batch rows total
                 for (int c = 0; c < dailyClicks; c++) {
                     String[] profile = clientProfiles[random.nextInt(clientProfiles.length)];
                     ClickEvent click = new ClickEvent();
@@ -174,7 +191,6 @@ public class UserService {
             savedMappings.add(savedMapping);
         }
 
-        // Batch persist click events and click counts to avoid N+1 round-trips on cloud DBs
         clickEventRepository.saveAll(clickBatch);
         urlMappingRepository.saveAll(savedMappings);
     }
