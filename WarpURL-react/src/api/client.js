@@ -69,6 +69,10 @@ api.interceptors.response.use(
         icon: "⏳",
         duration: 5000,
       });
+    } else if (!error.response && error.code === "ECONNABORTED") {
+      error.response = {
+        data: { message: "Server is waking up from sleep. Please wait a few seconds and try again." },
+      };
     } else if (!error.response && error.code === "ERR_NETWORK") {
       error.response = {
         data: { message: `Cannot reach server at ${BASE_URL}. Please ensure backend is running.` },
