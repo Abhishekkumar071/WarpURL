@@ -16,10 +16,11 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         String[] origins = Arrays.stream(frontendUrl.split(","))
                 .map(String::trim)
+                .map(origin -> origin.replaceAll("/+$", ""))
                 .filter(s -> !s.isEmpty())
                 .toArray(String[]::new);
         registry.addMapping("/**")
-                .allowedOrigins(origins)
+                .allowedOriginPatterns(origins)
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .exposedHeaders("X-RateLimit-Limit", "X-RateLimit-Remaining", "Retry-After", "X-RateLimit-Retry-After-Seconds")
