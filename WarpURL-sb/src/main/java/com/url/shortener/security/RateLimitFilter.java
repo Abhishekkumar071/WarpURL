@@ -36,7 +36,10 @@ public class RateLimitFilter extends OncePerRequestFilter {
             return true;
         }
         String path = request.getRequestURI();
-        return "/error".equals(path) || "/favicon.ico".equals(path);
+        return "/error".equals(path)
+                || "/favicon.ico".equals(path)
+                || "/actuator/health".equals(path)
+                || "/actuator/info".equals(path);
     }
 
     @Override
@@ -80,7 +83,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         if ("/api/urls/shorten".equals(path) && HttpMethod.POST.matches(request.getMethod())) {
             return RateLimitTier.SHORTEN;
         }
-        if (path.startsWith("/api/urls")) {
+        if (path.startsWith("/api/urls") || path.startsWith("/actuator")) {
             return RateLimitTier.API_READ;
         }
         return RateLimitTier.PUBLIC_REDIRECT;

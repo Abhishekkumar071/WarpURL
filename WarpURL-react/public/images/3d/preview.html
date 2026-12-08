@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WarpURL — 3D Asset Studio Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8faff;
+      color: #0f172a;
+      padding: 36px 24px 64px;
+      background-image: linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(18px);
+      border: 1px solid rgba(37,99,235,0.18); border-radius: 20px;
+      padding: 14px 24px; margin-bottom: 32px;
+      box-shadow: 0 8px 30px rgba(37,99,235,0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 48px; height: 48px; }
+    .brand h1 { font-size: 20px; letter-spacing: 0.04em; }
+    .brand span { color: #0ea5e9; }
+    .badge {
+      font-size: 12px; font-weight: 600; color: #1d4ed8;
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 6px 14px; border-radius: 999px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(16px);
+      border: 1px solid rgba(203,213,225,0.7); border-radius: 22px;
+      padding: 20px; transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transform-style: preserve-3d;
+      box-shadow: 0 8px 28px rgba(15,23,42,0.06);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .card:hover {
+      box-shadow: 0 22px 48px rgba(37,99,235,0.15);
+      border-color: rgba(14,165,233,0.45);
+    }
+    .preview-box {
+      border-radius: 16px; background: #f8faff; border: 1px solid #e2e8f0;
+      height: 230px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 12px;
+    }
+    .preview-box.dark { background: #0f172a; border-color: #1e3a8a; }
+    .preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; transform: translateZ(24px); }
+    .meta h2 { font-size: 16px; font-weight: 700; color: #0f172a; }
+    .meta code {
+      display: inline-block; margin-top: 4px; font-size: 11px;
+      color: #2563eb; background: #eff6ff; padding: 2px 8px; border-radius: 6px;
+    }
+    .meta p { font-size: 13px; color: #64748b; margin-top: 8px; line-height: 1.5; }
+    .footer-card { grid-column: 1 / -1; }
+    .footer-card .preview-box { height: 220px; padding: 0; }
+    .footer-card .preview-box img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="./warpurl-logo-3d.svg" alt="WarpURL 3D Logo" />
+        <div>
+          <h1>WARP<span>URL</span> 3D Asset Studio</h1>
+          <div style="font-size:12px;color:#64748b;">Move cursor over any card for live 3D perspective tilt</div>
+        </div>
+      </div>
+      <div class="badge">8 Interactive 3D Vector Assets Ready</div>
+    </header>
+
+    <div class="grid">
+      <div class="card tilt">
+        <div class="preview-box"><img src="./warpurl-logo-3d.svg" alt="Logo 3D" /></div>
+        <div class="meta">
+          <h2>1. 3D Brand Logo &amp; Favicon</h2>
+          <code>warpurl-logo-3d.svg</code>
+          <p>Counter-rotating 3D orbital rings, frosted glass core &amp; glowing beveled lightning bolt. Ideal for Header, Auth brand &amp; favicon.</p>
+        </div>
+      </div>
+
+      <div class="card tilt">
+        <div class="preview-box"><img src="./hero-warp-portal-3d.svg" alt="Hero Portal 3D" /></div>
+        <div class="meta">
+          <h2>2. Hero Compression Portal</h2>
+          <code>hero-warp-portal-3d.svg</code>
+          <p>Animated photon data ribbons entering a 3D sapphire prism and emerging as a compact short-link capsule. Ideal for Dashboard Hero.</p>
+        </div>
+      </div>
+
+      <div class="card tilt">
+        <div class="preview-box dark"><img src="./auth-showcase-3d.svg" alt="Auth Showcase 3D" /></div>
+        <div class="meta">
+          <h2>3. Auth Security Showcase</h2>
+          <code>auth-showcase-3d.svg</code>
+          <p>3D translucent glass padlock, rotating holographic rings &amp; JWT key crystal for the dark-sapphire Auth left panel.</p>
+        </div>
+      </div>
+
+      <div class="card tilt">
+        <div class="preview-box"><img src="./analytics-telemetry-3d.svg" alt="Analytics Telemetry 3D" /></div>
+        <div class="meta">
+          <h2>4. Telemetry &amp; Analytics Stage</h2>
+          <code>analytics-telemetry-3d.svg</code>
+          <p>Extruded 3D isometric bar pillars, glowing cyan area curve, donut chart &amp; mobile telemetry card for Analytics views.</p>
+        </div>
+      </div>
+
+      <div class="card tilt">
+        <div class="preview-box"><img src="./qr-custom-slug-3d.svg" alt="QR & Custom Slug 3D" /></div>
+        <div class="meta">
+          <h2>5. QR Cube &amp; Custom Slug</h2>
+          <code>qr-custom-slug-3d.svg</code>
+          <p>Isometric frosted-glass QR cube hovering beside a branded custom slug pill for Bitly link management &amp; QR modals.</p>
+        </div>
+      </div>
+
+      <div class="card tilt">
+        <div class="preview-box"><img src="./security-speed-3d.svg" alt="Security & Speed 3D" /></div>
+        <div class="meta">
+          <h2>6. Cache Speed &amp; Rate-Limit Shield</h2>
+          <code>security-speed-3d.svg</code>
+          <p>Hexagonal 3D sapphire shield with spinning velocity rings and silver token-bucket coins highlighting &lt;5ms cache &amp; protection.</p>
+        </div>
+      </div>
+
+      <div class="card tilt">
+        <div class="preview-box"><img src="./empty-state-rocket-3d.svg" alt="Empty State Rocket 3D" /></div>
+        <div class="meta">
+          <h2>7. Launch Pod Empty State</h2>
+          <code>empty-state-rocket-3d.svg</code>
+          <p>Sculpted 3D warp rocket ascending on a glowing chain-link trail for clean empty-state prompts.</p>
+        </div>
+      </div>
+
+      <div class="card tilt footer-card">
+        <div class="preview-box dark"><img src="./footer-wave-3d.svg" alt="Footer Wave 3D" /></div>
+        <div class="meta">
+          <h2>8. Panoramic Footer Wave Mesh</h2>
+          <code>footer-wave-3d.svg</code>
+          <p>Full-width 16:9 dark sapphire architectural horizon grid with glowing fiber-optic ribbons and pulsing orbital nodes for the interactive Footer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tilt').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1000px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150" fill="none">
+  <defs>
+    <linearGradient id="ins-shadow" x1="25" y1="120" x2="155" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D6CEC2" stop-opacity="0.1" />
+      <stop offset="0.5" stop-color="#D6CEC2" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#D6CEC2" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="ins-stone-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAF7F1" />
+      <stop offset="1" stop-color="#E6DFD3" />
+    </linearGradient>
+    <linearGradient id="ins-denim-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#294D7A" />
+      <stop offset="1" stop-color="#1A3352" />
+    </linearGradient>
+    <linearGradient id="ins-terra-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E66F4D" />
+      <stop offset="1" stop-color="#B94827" />
+    </linearGradient>
+    <linearGradient id="ins-glass" x1="20" y1="15" x2="145" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="1" stop-color="#F4F0E8" stop-opacity="0.22" />
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="90" cy="126" rx="64" ry="11" fill="url(#ins-shadow)" />
+
+  <!-- Pillar 1: Warm Stone -->
+  <path d="M36 82 L54 72 L72 82 L54 92 Z" fill="#FFFDF9" stroke="#DDD6CA" stroke-width="1" />
+  <path d="M36 82 L54 92 V118 L36 108 Z" fill="url(#ins-stone-front)" />
+  <path d="M54 92 L72 82 V108 L54 118 Z" fill="#D9D0C3" />
+
+  <!-- Pillar 2: Oxford Denim -->
+  <path d="M72 60 L90 50 L108 60 L90 70 Z" fill="#3B6396" />
+  <path d="M72 60 L90 70 V118 L72 108 Z" fill="url(#ins-denim-front)" />
+  <path d="M90 70 L108 60 V108 L90 118 Z" fill="#142942" />
+
+  <!-- Pillar 3: Burnt Terracotta -->
+  <path d="M108 38 L126 28 L144 38 L126 48 Z" fill="#F08A6C" />
+  <path d="M108 38 L126 48 V118 L108 108 Z" fill="url(#ins-terra-front)" />
+  <path d="M126 48 L144 38 V108 L126 118 Z" fill="#9E3B1E" />
+
+  <!-- Frosted Glass Trend Overlay Plate -->
+  <rect x="28" y="24" width="124" height="72" rx="14" fill="url(#ins-glass)" stroke="#FFFFFF" stroke-width="1.4" />
+  <path d="M44 74 C60 66, 74 52, 90 54 C104 56, 118 38, 134 34" stroke="#1C1917" stroke-width="2.6" stroke-linecap="round" />
+  <circle cx="90" cy="54" r="3.6" fill="#FFFFFF" stroke="#1C1917" stroke-width="2" />
+  <circle cx="134" cy="34" r="4.2" fill="#D95D39" stroke="#FFFFFF" stroke-width="1.8" />
+</svg>

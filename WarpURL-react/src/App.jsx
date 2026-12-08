@@ -13,20 +13,19 @@ export default function App() {
           position="top-right"
           gutter={8}
           toastOptions={{
-            duration: 4000,
+            duration: 3600,
             style: {
-              background: "rgba(255,255,255,0.96)",
-              backdropFilter: "blur(16px)",
-              border: "1px solid rgba(37,99,235,0.18)",
-              borderRadius: "14px",
-              padding: "12px 16px",
-              fontSize: "14px",
-              fontFamily: "'DM Sans', sans-serif",
-              color: "#0f172a",
-              boxShadow: "0 12px 40px rgba(15,23,42,0.12), 0 0 20px rgba(14,165,233,0.07)",
+              background: "#FFFFFF",
+              border: "1px solid #EAE5DC",
+              borderRadius: "12px",
+              padding: "11px 15px",
+              fontSize: "13.5px",
+              fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+              color: "#1C1917",
+              boxShadow: "0 10px 28px rgba(28,25,23,0.08), 0 2px 6px rgba(28,25,23,0.04)",
             },
-            success: { iconTheme: { primary: "#2563eb", secondary: "#fff" } },
-            error:   { iconTheme: { primary: "#ef4444", secondary: "#fff" } },
+            success: { iconTheme: { primary: "#2D6A4F", secondary: "#FFFFFF" } },
+            error: { iconTheme: { primary: "#B91C1C", secondary: "#FFFFFF" } },
           }}
         />
         <Routes>

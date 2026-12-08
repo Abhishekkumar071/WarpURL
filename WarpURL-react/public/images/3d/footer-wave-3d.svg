@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="footerBg" x1="0" y1="0" x2="1440" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090f1e"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="footerSpot1" cx="25%" cy="65%" r="45%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="footerSpot2" cx="78%" cy="40%" r="42%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave1" x1="0" y1="180" x2="1440" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.1"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="70%" stop-color="#67e8f9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0" y1="240" x2="1440" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.05"/>
+      <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .pulse-node { animation: pNode 4s ease-in-out infinite; }
+      .pulse-node-alt { animation: pNode 5.2s ease-in-out 1.3s infinite; }
+      @keyframes pNode { 0%,100% { opacity: 0.9; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.92); } }
+    </style>
+  </defs>
+
+  <rect width="1440" height="360" fill="url(#footerBg)"/>
+  <rect width="1440" height="360" fill="url(#footerSpot1)"/>
+  <rect width="1440" height="360" fill="url(#footerSpot2)"/>
+
+  <!-- Perspective Subtle Grid Horizon -->
+  <g stroke="rgba(56,189,248,0.1)" stroke-width="1">
+    <line x1="0" y1="250" x2="1440" y2="250"/>
+    <line x1="0" y1="290" x2="1440" y2="290"/>
+    <line x1="0" y1="330" x2="1440" y2="330"/>
+    <line x1="720" y1="160" x2="120" y2="360"/>
+    <line x1="720" y1="160" x2="420" y2="360"/>
+    <line x1="720" y1="160" x2="720" y2="360"/>
+    <line x1="720" y1="160" x2="1020" y2="360"/>
+    <line x1="720" y1="160" x2="1320" y2="360"/>
+  </g>
+
+  <!-- Sweeping 3D Translucent Fiber-Optic Wave Ribbons -->
+  <path d="M -40 245 C 240 130, 520 315, 820 190 C 1060 90, 1250 245, 1480 155 L 1480 360 L -40 360 Z" fill="url(#wave2)" opacity="0.22"/>
+  <path d="M -40 245 C 240 130, 520 315, 820 190 C 1060 90, 1250 245, 1480 155" stroke="url(#wave1)" stroke-width="4" filter="url(#nodeGlow)"/>
+  <path d="M -40 195 C 280 285, 560 95, 880 215 C 1140 310, 1300 135, 1480 200" stroke="url(#wave2)" stroke-width="3" opacity="0.85"/>
+  <path d="M -40 285 C 320 185, 620 275, 960 155 C 1180 78, 1340 195, 1480 120" stroke="#67e8f9" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.55"/>
+
+  <!-- Floating Glowing 3D Orbital Nodes -->
+  <g filter="url(#nodeGlow)">
+    <circle class="pulse-node" cx="290" cy="186" r="9" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"/>
+    <circle class="pulse-node-alt" cx="620" cy="242" r="7" fill="#60a5fa" stroke="#e0f2fe" stroke-width="2"/>
+    <circle class="pulse-node" cx="980" cy="154" r="11" fill="#67e8f9" stroke="#ffffff" stroke-width="3"/>
+    <circle class="pulse-node-alt" cx="1220" cy="198" r="8" fill="#0ea5e9" stroke="#ffffff" stroke-width="2"/>
+  </g>
+</svg>

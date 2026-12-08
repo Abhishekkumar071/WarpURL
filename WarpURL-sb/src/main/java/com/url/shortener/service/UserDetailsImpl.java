@@ -33,7 +33,8 @@ public class UserDetailsImpl implements UserDetails {//this is from Spring secur
     }
 
     public static UserDetailsImpl build(User user){
-        GrantedAuthority grantedAuthority=new SimpleGrantedAuthority(user.getRole());
+        String role = (user.getRole() != null && !user.getRole().isBlank()) ? user.getRole() : "ROLE_USER";
+        GrantedAuthority grantedAuthority=new SimpleGrantedAuthority(role);
         return new UserDetailsImpl(user.getId(),
                 user.getUsername(),
                 user.getPassword(),
