@@ -21,7 +21,7 @@ export function extractShortSlug(shortUrlOrSlug) {
 const api = axios.create({
   baseURL: BASE_URL,
   headers: { "Content-Type": "application/json" },
-  timeout: 30000,
+  timeout: 75000,
 });
 
 /* ── Request: attach JWT (skip public auth routes) ─────────────── */
