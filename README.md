@@ -91,7 +91,7 @@ Choose your environment below to expand exact copy-paste instructions:
    SPRING_DATASOURCE_USERNAME=postgres
    SPRING_DATASOURCE_PASSWORD=your_password
    JWT_SECRET=replace_with_at_least_64_hex_characters_random_secret_key_here
-   FRONTEND_URL=http://localhost:5173
+   FRONTEND_URL=http://localhost:3000,http://localhost:5173
    ```
 2. Copy `WarpURL-react/.env.example` → `WarpURL-react/.env`:
    ```env
@@ -110,14 +110,14 @@ set JAVA_HOME=C:\Program Files\Java\jdk-25
 mvnw.cmd spring-boot:run
 ```
 
-**Terminal 2 — Start React Frontend (`http://localhost:5173`):**
+**Terminal 2 — Start React Frontend (`http://localhost:3000`):**
 ```bat
 cd /d C:\Users\abhis\Desktop\WarpURL\WarpURL-react
 npm install
 npm run dev
 ```
 
-Open **`http://localhost:5173`** in your browser and click **Try live sandbox** (or register your own account).
+Open **`http://localhost:3000`** in your browser and click **Try live sandbox** (or register your own account).
 
 </details>
 
@@ -178,7 +178,8 @@ curl http://localhost:8080/actuator/health
    - `SPRING_DATASOURCE_USERNAME`: your PostgreSQL user
    - `SPRING_DATASOURCE_PASSWORD`: your PostgreSQL password
    - `JWT_SECRET`: random 64+ hex char secret
-   - `FRONTEND_URL`: `https://your-app.vercel.app` *(update right after Vercel deploy)*
+   - `FRONTEND_URL`: `https://your-app.vercel.app` *(wildcard `https://*.vercel.app` is also included by default, trailing slashes are automatically trimmed)*
+   - *(Optional after first successful DB boot)* `SPRING_JPA_DDL_AUTO`: `validate` *(speeds up Render free-tier cold starts even further)*
 
 ### 2. Deploy Frontend on Vercel
 1. In Vercel Dashboard, select **Add New → Project** and import your GitHub repository.
