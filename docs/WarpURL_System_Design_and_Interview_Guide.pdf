@@ -1,0 +1,756 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 7 0 R 9 0 R 11 0 R 13 0 R ] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 8006 >>
+stream
+0.984 0.976 0.961 rg
+1 w
+0.867 0.839 0.792 RG
+42.00 659.89 511.28 148.00 re
+B
+0.851 0.365 0.224 rg
+42.00 659.89 5.00 148.00 re
+f
+BT /F2 9 Tf 0.851 0.365 0.224 rg 1 0 0 1 58.00 787.89 Tm (WARPURL ENGINEERING HANDBOOK) Tj ET
+BT /F2 18 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 765.89 Tm (System Architecture, Design & Interview Guide) Tj ET
+BT /F1 9.6 Tf 0.341 0.325 0.306 rg 1 0 0 1 58.00 745.89 Tm (Written in plain English: understand how WarpURL works end-to-end, why each technology was selected,) Tj ET
+BT /F1 9.6 Tf 0.341 0.325 0.306 rg 1 0 0 1 58.00 732.89 Tm (the exact scaling and security concepts inside it, and model answers to top backend & system design) Tj ET
+BT /F1 9.6 Tf 0.341 0.325 0.306 rg 1 0 0 1 58.00 719.89 Tm (interview questions.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+58.00 669.89 479.28 46.00 re
+B
+BT /F1 9.1 Tf 0.110 0.098 0.090 rg 1 0 0 1 66.00 701.89 Tm (30-Second Elevator Pitch: WarpURL is a read-heavy URL shortener built with Java 25, Spring Boot 4,) Tj ET
+BT /F1 9.1 Tf 0.110 0.098 0.090 rg 1 0 0 1 66.00 689.69 Tm (PostgreSQL, Caffeine Cache, and React 18. It serves HTTP 302 redirects in <5ms from memory while) Tj ET
+BT /F1 9.1 Tf 0.110 0.098 0.090 rg 1 0 0 1 66.00 677.49 Tm (processing click telemetry asynchronously on a background thread pool.) Tj ET
+BT /F2 14 Tf 0.110 0.098 0.090 rg 1 0 0 1 42.00 635.89 Tm (1. Technologies Used & Why Each One Matters) Tj ET
+1.8 w
+0.851 0.365 0.224 RG
+42.00 630.89 m
+553.28 630.89 l
+S
+0.957 0.941 0.910 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 603.89 511.28 22.00 re
+B
+BT /F2 9.2 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 610.89 Tm (Layer) Tj ET
+BT /F2 9.2 Tf 0.110 0.098 0.090 rg 1 0 0 1 130.80 610.89 Tm (Technology) Tj ET
+0.6 w
+0.867 0.839 0.792 RG
+123.80 603.89 m
+123.80 625.89 l
+S
+BT /F2 9.2 Tf 0.110 0.098 0.090 rg 1 0 0 1 284.19 610.89 Tm (Simple Explanation of Purpose) Tj ET
+0.6 w
+0.867 0.839 0.792 RG
+277.19 603.89 m
+277.19 625.89 l
+S
+1.000 1.000 1.000 rg
+0.6 w
+0.867 0.839 0.792 RG
+42.00 567.49 511.28 36.40 re
+B
+BT /F2 8.9 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 589.39 Tm (Backend API) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+123.80 567.49 m
+123.80 603.89 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 589.39 Tm (Java 25 + Spring Boot 4.0.3) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+277.19 567.49 m
+277.19 603.89 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 589.39 Tm (Core REST API, validation, dependency injection, and embedded) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 577.19 Tm (Tomcat 11 server.) Tj ET
+0.984 0.976 0.961 rg
+0.6 w
+0.867 0.839 0.792 RG
+42.00 531.09 511.28 36.40 re
+B
+BT /F2 8.9 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 552.99 Tm (Database) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+123.80 531.09 m
+123.80 567.49 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 552.99 Tm (PostgreSQL 17 + JPA / HikariCP) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+277.19 531.09 m
+277.19 567.49 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 552.99 Tm (Stores users, url_mapping, and click_event with composite) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 540.79 Tm (B-tree indexes and WarpHikariCP pool \(max 20, min 5\).) Tj ET
+1.000 1.000 1.000 rg
+0.6 w
+0.867 0.839 0.792 RG
+42.00 494.69 511.28 36.40 re
+B
+BT /F2 8.9 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 516.59 Tm (Caching) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+123.80 494.69 m
+123.80 531.09 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 516.59 Tm (Caffeine L1 Cache \(50k, 24h\)) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+277.19 494.69 m
+277.19 531.09 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 516.59 Tm (Sub-5ms O\(1\) in-memory slug lookup so redirect traffic) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 504.39 Tm (avoids PostgreSQL round-trips.) Tj ET
+0.984 0.976 0.961 rg
+0.6 w
+0.867 0.839 0.792 RG
+42.00 458.29 511.28 36.40 re
+B
+BT /F2 8.9 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 480.19 Tm (Rate Limit) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+123.80 458.29 m
+123.80 494.69 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 480.19 Tm (Custom TokenBucket \(CAS\)) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+277.19 458.29 m
+277.19 494.69 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 480.19 Tm (Lock-free AtomicReference Compare-And-Swap buckets) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 467.99 Tm (enforcing 4 isolated API/Redirect quotas.) Tj ET
+1.000 1.000 1.000 rg
+0.6 w
+0.867 0.839 0.792 RG
+42.00 409.69 511.28 48.60 re
+B
+BT /F2 8.9 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 443.79 Tm (Async Events) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+123.80 409.69 m
+123.80 458.29 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 443.79 Tm (@Async telemetryExecutor) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+277.19 409.69 m
+277.19 458.29 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 443.79 Tm (ThreadPool \(core 5, max 25, queue 1000\) parses) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 431.59 Tm (User-Agent/Referer and updates analytics off the redirect) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 419.39 Tm (path.) Tj ET
+0.984 0.976 0.961 rg
+0.6 w
+0.867 0.839 0.792 RG
+42.00 373.29 511.28 36.40 re
+B
+BT /F2 8.9 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 395.19 Tm (Security) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+123.80 373.29 m
+123.80 409.69 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 395.19 Tm (Spring Security + JJWT + BCrypt) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+277.19 373.29 m
+277.19 409.69 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 395.19 Tm (Stateless 24h JWT tokens, salted password hashes, http/https) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 382.99 Tm (XSS checks, and 403 IDOR ownership guards.) Tj ET
+1.000 1.000 1.000 rg
+0.6 w
+0.867 0.839 0.792 RG
+42.00 336.89 511.28 36.40 re
+B
+BT /F2 8.9 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 358.79 Tm (QR & Health) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+123.80 336.89 m
+123.80 373.29 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 358.79 Tm (Google ZXing 3.5.3 + Actuator) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+277.19 336.89 m
+277.19 373.29 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 358.79 Tm (Generates SVG/PNG QR codes \(clamped 120-1024px\) and) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 346.59 Tm (exposes /actuator/health for container uptime checks.) Tj ET
+0.984 0.976 0.961 rg
+0.6 w
+0.867 0.839 0.792 RG
+42.00 288.29 511.28 48.60 re
+B
+BT /F2 8.9 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 322.39 Tm (Frontend) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+123.80 288.29 m
+123.80 336.89 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 322.39 Tm (React 18 + Vite 5 + Tailwind +) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 310.19 Tm (Recharts) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+277.19 288.29 m
+277.19 336.89 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 322.39 Tm (Warm Paper Studio interface with bordered link cards, QR) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 310.19 Tm (Studio preview cards, 4D telemetry icons, and 429 cooldown) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 297.99 Tm (UX.) Tj ET
+1.000 1.000 1.000 rg
+0.6 w
+0.867 0.839 0.792 RG
+42.00 251.89 511.28 36.40 re
+B
+BT /F2 8.9 Tf 0.110 0.098 0.090 rg 1 0 0 1 49.00 273.79 Tm (Deployment) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+123.80 251.89 m
+123.80 288.29 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 273.79 Tm (Docker \(Temurin 25\) + Render +) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 130.80 261.59 Tm (Vercel) Tj ET
+0.5 w
+0.867 0.839 0.792 RG
+277.19 251.89 m
+277.19 288.29 l
+S
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 273.79 Tm (Multi-stage container image \(-XX:MaxRAMPercentage=75.0,) Tj ET
+BT /F1 8.9 Tf 0.341 0.325 0.306 rg 1 0 0 1 284.19 261.59 Tm (dynamic PORT\) for Render and SPA rewrite hosting on Vercel.) Tj ET
+0.6 w
+0.867 0.839 0.792 RG
+42.00 30.00 m
+553.28 30.00 l
+S
+BT /F1 8 Tf 0.471 0.443 0.424 rg 1 0 0 1 42.00 18.00 Tm (WarpURL System Architecture & Interview Guide) Tj ET
+BT /F1 8 Tf 0.471 0.443 0.424 rg 1 0 0 1 509.28 18.00 Tm (Page 1 of 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 8937 >>
+stream
+BT /F2 14 Tf 0.110 0.098 0.090 rg 1 0 0 1 42.00 789.89 Tm (2. System Architecture \(How Requests Flow\)) Tj ET
+1.8 w
+0.851 0.365 0.224 RG
+42.00 784.89 m
+553.28 784.89 l
+S
+0.984 0.976 0.961 rg
+0.8 w
+0.867 0.839 0.792 RG
+42.00 585.89 511.28 192.00 re
+B
+1.000 1.000 1.000 rg
+0.9 w
+0.867 0.839 0.792 RG
+52.00 715.89 108.00 48.00 re
+B
+BT /F2 9.2 Tf 0.110 0.098 0.090 rg 1 0 0 1 65.00 744.89 Tm (React 18 Studio) Tj ET
+BT /F1 7.8 Tf 0.341 0.325 0.306 rg 1 0 0 1 62.00 729.89 Tm (Auth / Cards / Insights) Tj ET
+0.992 0.945 0.929 rg
+0.9 w
+0.851 0.365 0.224 RG
+52.00 632.89 108.00 48.00 re
+B
+BT /F2 9.2 Tf 0.851 0.365 0.224 rg 1 0 0 1 74.00 661.89 Tm (Visitor Click) Tj ET
+BT /F3 7.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 70.00 646.89 Tm (GET /{shortUrl}) Tj ET
+0.937 0.957 0.973 rg
+1 w
+0.118 0.227 0.373 RG
+184.00 637.89 108.00 120.00 re
+B
+BT /F2 9.2 Tf 0.118 0.227 0.373 rg 1 0 0 1 201.00 735.89 Tm (Security Chain) Tj ET
+BT /F1 8 Tf 0.110 0.098 0.090 rg 1 0 0 1 194.00 713.89 Tm (1. JWT Bearer Filter) Tj ET
+BT /F1 8 Tf 0.110 0.098 0.090 rg 1 0 0 1 194.00 695.89 Tm (2. RateLimitFilter) Tj ET
+BT /F1 7.6 Tf 0.341 0.325 0.306 rg 1 0 0 1 194.00 683.89 Tm (   \(Lock-Free CAS\)) Tj ET
+BT /F1 8 Tf 0.110 0.098 0.090 rg 1 0 0 1 194.00 663.89 Tm (3. CORS & 429 JSON) Tj ET
+1.000 1.000 1.000 rg
+0.9 w
+0.867 0.839 0.792 RG
+316.00 711.89 118.00 52.00 re
+B
+BT /F2 9.2 Tf 0.110 0.098 0.090 rg 1 0 0 1 332.00 743.89 Tm (REST Controllers) Tj ET
+BT /F1 7.8 Tf 0.341 0.325 0.306 rg 1 0 0 1 326.00 727.89 Tm (Auth / Shorten / QR / API) Tj ET
+0.933 0.965 0.945 rg
+1 w
+0.176 0.416 0.310 RG
+316.00 647.89 118.00 54.00 re
+B
+BT /F2 9.2 Tf 0.176 0.416 0.310 rg 1 0 0 1 328.00 681.89 Tm (RedirectController) Tj ET
+BT /F1 8 Tf 0.110 0.098 0.090 rg 1 0 0 1 329.00 665.89 Tm (Caffeine O\(1\) \(<5ms\)) Tj ET
+BT /F2 7.6 Tf 0.176 0.416 0.310 rg 1 0 0 1 336.00 653.89 Tm (Returns HTTP 302) Tj ET
+0.957 0.941 0.910 rg
+0.9 w
+0.867 0.839 0.792 RG
+316.00 597.89 118.00 40.00 re
+B
+BT /F2 8.6 Tf 0.110 0.098 0.090 rg 1 0 0 1 330.00 621.89 Tm (@Async Telemetry) Tj ET
+BT /F1 7.6 Tf 0.341 0.325 0.306 rg 1 0 0 1 327.00 607.89 Tm (5-25 threads / UA Parse) Tj ET
+1.000 1.000 1.000 rg
+1 w
+0.110 0.098 0.090 RG
+454.00 622.89 84.00 130.00 re
+B
+BT /F2 9.2 Tf 0.110 0.098 0.090 rg 1 0 0 1 468.00 731.89 Tm (PostgreSQL) Tj ET
+BT /F3 7.8 Tf 0.341 0.325 0.306 rg 1 0 0 1 480.00 705.89 Tm (users) Tj ET
+BT /F3 7.8 Tf 0.341 0.325 0.306 rg 1 0 0 1 466.00 685.89 Tm (url_mapping) Tj ET
+BT /F3 7.8 Tf 0.341 0.325 0.306 rg 1 0 0 1 466.00 665.89 Tm (click_event) Tj ET
+BT /F1 7.6 Tf 0.851 0.365 0.224 rg 1 0 0 1 464.00 641.89 Tm (WarpHikariCP) Tj ET
+1.1 w
+0.341 0.325 0.306 RG
+160.00 739.89 m
+184.00 725.89 l
+S
+0.341 0.325 0.306 rg
+184.00 725.89 m 181.27 730.67 l 178.50 725.91 l h f
+1.2 w
+0.851 0.365 0.224 RG
+160.00 657.89 m
+184.00 667.89 l
+S
+0.851 0.365 0.224 rg
+184.00 667.89 m 178.55 668.60 l 180.66 663.52 l h f
+1.1 w
+0.118 0.227 0.373 RG
+292.00 725.89 m
+316.00 735.89 l
+S
+0.118 0.227 0.373 rg
+316.00 735.89 m 310.55 736.60 l 312.66 731.52 l h f
+1.2 w
+0.176 0.416 0.310 RG
+292.00 673.89 m
+316.00 673.89 l
+S
+0.176 0.416 0.310 rg
+316.00 673.89 m 311.24 676.64 l 311.24 671.14 l h f
+1 w
+0.341 0.325 0.306 RG
+375.00 647.89 m
+375.00 637.89 l
+S
+0.341 0.325 0.306 rg
+375.00 637.89 m 377.75 642.65 l 372.25 642.65 l h f
+1 w
+0.341 0.325 0.306 RG
+434.00 735.89 m
+454.00 715.89 l
+S
+0.341 0.325 0.306 rg
+454.00 715.89 m 452.58 721.20 l 448.69 717.31 l h f
+0.9 w
+0.176 0.416 0.310 RG
+434.00 673.89 m
+454.00 681.89 l
+S
+0.176 0.416 0.310 rg
+454.00 681.89 m 448.56 682.67 l 450.60 677.57 l h f
+1.1 w
+0.851 0.365 0.224 RG
+434.00 617.89 m
+454.00 645.89 l
+S
+0.851 0.365 0.224 rg
+454.00 645.89 m 448.99 643.61 l 453.47 640.42 l h f
+BT /F2 11 Tf 0.118 0.227 0.373 rg 1 0 0 1 42.00 573.89 Tm (A. The Write Path \(Shortening a Link: POST /api/urls/shorten\)) Tj ET
+BT /F2 9.5 Tf 0.851 0.365 0.224 rg 1 0 0 1 45.00 557.89 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 557.89 Tm (JwtAuthenticationFilter verifies the Bearer JWT token; RateLimitFilter allows up to 30 shortens/min per user.) Tj ET
+BT /F2 9.5 Tf 0.851 0.365 0.224 rg 1 0 0 1 45.00 542.40 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 542.40 Tm (UrlMappingService verifies originalUrl starts with http:// or https:// to block XSS links like) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 528.91 Tm (javascript:alert\(1\).) Tj ET
+BT /F2 9.5 Tf 0.851 0.365 0.224 rg 1 0 0 1 45.00 513.42 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 513.42 Tm (Custom aliases allow 3-30 safe chars \([a-zA-Z0-9_-]\); otherwise MurmurHash3 + Base62 creates a randomized) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 499.93 Tm (6-character code and retries if a collision exists in PostgreSQL.) Tj ET
+BT /F2 9.5 Tf 0.851 0.365 0.224 rg 1 0 0 1 45.00 484.44 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 484.44 Tm (The link row is saved in PostgreSQL with optional title and expiresAt timestamp.) Tj ET
+BT /F2 11 Tf 0.118 0.227 0.373 rg 1 0 0 1 42.00 465.95 Tm (B. The Read Path \(Clicking a Link: GET /{shortUrl}\)) Tj ET
+BT /F2 9.5 Tf 0.851 0.365 0.224 rg 1 0 0 1 45.00 449.95 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 449.95 Tm (Public clicks pass IP-based RateLimitFilter \(300 req/min/IP\) before reaching RedirectController.) Tj ET
+BT /F2 9.5 Tf 0.851 0.365 0.224 rg 1 0 0 1 45.00 434.46 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 434.46 Tm (resolveUrlTarget\(\) checks Caffeine Cache \(urlCache\). On cache miss, it loads from PostgreSQL and stores a) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 420.97 Tm (lightweight CachedUrlTarget record.) Tj ET
+BT /F2 9.5 Tf 0.851 0.365 0.224 rg 1 0 0 1 45.00 405.48 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 405.48 Tm (If deleted or active=false -> HTTP 404 Not Found. If expiresAt is past -> HTTP 410 Gone.) Tj ET
+BT /F2 9.5 Tf 0.851 0.365 0.224 rg 1 0 0 1 45.00 389.99 Tm (-) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 389.99 Tm (UrlClickedEvent is emitted to telemetryExecutor \(background threads\) while the HTTP thread returns 302) Tj ET
+BT /F1 9.5 Tf 0.110 0.098 0.090 rg 1 0 0 1 56.00 376.50 Tm (Found + Location header in under 5ms.) Tj ET
+BT /F2 14 Tf 0.110 0.098 0.090 rg 1 0 0 1 42.00 350.01 Tm (3. Core Engineering Concepts & System Design Tradeoffs) Tj ET
+1.8 w
+0.851 0.365 0.224 RG
+42.00 345.01 m
+553.28 345.01 l
+S
+0.984 0.976 0.961 rg
+0.8 w
+0.867 0.839 0.792 RG
+42.00 263.51 511.28 76.50 re
+B
+0.851 0.365 0.224 rg
+42.00 263.51 4.00 76.50 re
+f
+BT /F2 10.2 Tf 0.118 0.227 0.373 rg 1 0 0 1 58.00 320.01 Tm (1\) Read-Heavy Design & Asynchronous Decoupling) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 305.01 Tm (URL shorteners handle ~100x to 1000x more reads than writes. Doing DB updates synchronously inside GET) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 291.51 Tm (/{shortUrl} can add 80-150ms latency and cause row lock contention under viral bursts. Using) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 278.01 Tm (ApplicationEventPublisher + @Async separates instant redirection from analytics persistence.) Tj ET
+0.937 0.957 0.973 rg
+0.8 w
+0.867 0.839 0.792 RG
+42.00 187.01 511.28 76.50 re
+B
+0.118 0.227 0.373 rg
+42.00 187.01 4.00 76.50 re
+f
+BT /F2 10.2 Tf 0.118 0.227 0.373 rg 1 0 0 1 58.00 243.51 Tm (2\) MurmurHash3 + Base62 Key Math) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 228.51 Tm (Base62 uses 62 characters \(0-9, a-z, A-Z\). A 6-character slug yields 62^6 = 56,800,235,584 \(~56.8 Billion\)) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 215.01 Tm (combinations. Using 32-bit MurmurHash3 seeded with timestamps stops competitors from guessing sequential) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 201.51 Tm (DB IDs \(1, 2, 3...\) while staying short and collision-safe.) Tj ET
+0.933 0.965 0.945 rg
+0.8 w
+0.867 0.839 0.792 RG
+42.00 97.01 511.28 90.00 re
+B
+0.176 0.416 0.310 rg
+42.00 97.01 4.00 90.00 re
+f
+BT /F2 10.2 Tf 0.118 0.227 0.373 rg 1 0 0 1 58.00 167.01 Tm (3\) Database Indexing & Concurrency Safety) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 152.01 Tm (url_mapping uses a unique index on shortUrl plus composite indexes on \(user_id, createdDate DESC\) and) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 138.51 Tm (\(user_id, deleted, createdDate DESC\). click_event indexes \(url_mapping_id, clickDate\). Concurrent click) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 125.01 Tm (counting uses an atomic SQL increment \(click_count = click_count + 1\) instead of Java read-modify-write so) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 111.51 Tm (zero clicks are lost.) Tj ET
+0.6 w
+0.867 0.839 0.792 RG
+42.00 30.00 m
+553.28 30.00 l
+S
+BT /F1 8 Tf 0.471 0.443 0.424 rg 1 0 0 1 42.00 18.00 Tm (WarpURL System Architecture & Interview Guide) Tj ET
+BT /F1 8 Tf 0.471 0.443 0.424 rg 1 0 0 1 509.28 18.00 Tm (Page 2 of 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 7218 >>
+stream
+0.984 0.976 0.961 rg
+0.8 w
+0.867 0.839 0.792 RG
+42.00 731.39 511.28 76.50 re
+B
+0.851 0.365 0.224 rg
+42.00 731.39 4.00 76.50 re
+f
+BT /F2 10.2 Tf 0.118 0.227 0.373 rg 1 0 0 1 58.00 787.89 Tm (4\) Scaling Beyond a Single Server \(Multi-Node Blueprint\)) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 772.89 Tm (To scale WarpURL across multiple containers behind a load balancer: \(a\) replace local Caffeine with Redis) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 759.39 Tm (Cluster so @CacheEvict syncs globally; \(b\) back TokenBucket with Redis/Bucket4j; \(c\) stream UrlClickedEvent) Tj ET
+BT /F1 9.4 Tf 0.110 0.098 0.090 rg 1 0 0 1 58.00 745.89 Tm (into Kafka + batch aggregators; \(d\) partition click_event tables by month on PostgreSQL read replicas.) Tj ET
+BT /F2 14 Tf 0.110 0.098 0.090 rg 1 0 0 1 42.00 713.39 Tm (4. Interview Question & Answer Bank \(Simple English\)) Tj ET
+1.8 w
+0.851 0.365 0.224 RG
+42.00 708.39 m
+553.28 708.39 l
+S
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 631.49 511.28 71.90 re
+B
+0.118 0.227 0.373 rg
+42.00 631.49 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 689.39 Tm (Q1. Why use HTTP 302 \(Found\) instead of HTTP 301 \(Moved Permanently\)?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 673.89 Tm (Browsers cache 301 permanently, bypassing our server on repeat clicks. That breaks analytics and prevents) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 661.09 Tm (link pausing or expiry from working. 302 checks our backend cleanly \(<5ms via Caffeine\) while tracking every) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 648.29 Tm (click.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 562.59 511.28 71.90 re
+B
+0.851 0.365 0.224 rg
+42.00 562.59 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 620.49 Tm (Q2. Why hash with MurmurHash3 + Base62 instead of encoding database auto-increment IDs?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 604.99 Tm (Raw Base62 on sequential IDs produces guessable slugs \(000001, 000002\), exposing business scale and letting) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 592.19 Tm (scrapers enumerate all links. MurmurHash3 distributes slugs unpredictably, with a DB uniqueness retry loop for) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 579.39 Tm (collisions.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 493.69 511.28 71.90 re
+B
+0.118 0.227 0.373 rg
+42.00 493.69 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 551.59 Tm (Q3. How do you prevent stale redirects when a user edits, pauses, or deletes a cached URL?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 536.09 Tm (Update and soft-delete methods trigger @CacheEvict on urlCache by shortUrl key. The very next click reloads) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 523.29 Tm (fresh state from PostgreSQL and immediately returns 404 \(paused/deleted\), 410 \(expired\), or the new) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 510.49 Tm (destination.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 437.59 511.28 59.10 re
+B
+0.851 0.365 0.224 rg
+42.00 437.59 3.50 59.10 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 482.69 Tm (Q4. What happens to click_count when 500 users click one link at the exact same millisecond?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 467.19 Tm (If Java read clickCount=10, added 1, and saved 11, concurrent threads would overwrite each other \(lost) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 454.39 Tm (updates\). ClickEventListener triggers an atomic JPQL UPDATE increment directly inside PostgreSQL.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 368.69 511.28 71.90 re
+B
+0.118 0.227 0.373 rg
+42.00 368.69 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 426.59 Tm (Q5. Why implement TokenBucket using AtomicReference CAS instead of synchronized blocks?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 411.09 Tm (synchronized forces competing threads to block on a monitor lock, hurting P99 latency. AtomicReference) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 398.29 Tm (compareAndSet lets concurrent threads compute nanosecond token refills lock-free and retry only on rare) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 385.49 Tm (state races.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 299.79 511.28 71.90 re
+B
+0.851 0.365 0.224 rg
+42.00 299.79 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 357.69 Tm (Q6. Why use 4 separate rate limit tiers instead of 1 global API rate limit?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 342.19 Tm (Each endpoint faces different risks: AUTH \(20/min/IP\) stops password brute-forcing; SHORTEN \(30/min/user\)) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 329.39 Tm (prevents DB spam; API_READ \(120/min/user\) keeps dashboards responsive; PUBLIC_REDIRECT \(300/min/IP\) avoids) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 316.59 Tm (blocking shared corporate NAT clicks.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 243.69 511.28 59.10 re
+B
+0.118 0.227 0.373 rg
+42.00 243.69 3.50 59.10 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 288.79 Tm (Q7. Why return HTTP 410 Gone for expired links instead of 404 Not Found?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 273.29 Tm (410 Gone clearly communicates that the short link existed legitimately in the past and has reached its) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 260.49 Tm (scheduled expiry time, whereas 404 signals missing, paused, or deleted links.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 187.59 511.28 59.10 re
+B
+0.851 0.365 0.224 rg
+42.00 187.59 3.50 59.10 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 232.69 Tm (Q8. How did you prevent IDOR \(Insecure Direct Object Reference\) security vulnerabilities?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 217.19 Tm (Every edit, delete, QR generation, and analytics call runs requireOwnedActiveMapping\(shortUrl, user\). If the link) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 204.39 Tm (belongs to another user, it throws ForbiddenOperationException mapped cleanly to HTTP 403.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 131.49 511.28 59.10 re
+B
+0.118 0.227 0.373 rg
+42.00 131.49 3.50 59.10 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 176.59 Tm (Q9. Why soft-delete links \(deleted=true\) instead of deleting rows permanently?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 161.09 Tm (Hard deleting frees old shortUrl slugs for strangers to re-register and hijack printed QR codes or old shared) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 148.29 Tm (links. Soft delete preserves slug reservation while hiding the row from user listings.) Tj ET
+0.6 w
+0.867 0.839 0.792 RG
+42.00 30.00 m
+553.28 30.00 l
+S
+BT /F1 8 Tf 0.471 0.443 0.424 rg 1 0 0 1 42.00 18.00 Tm (WarpURL System Architecture & Interview Guide) Tj ET
+BT /F1 8 Tf 0.471 0.443 0.424 rg 1 0 0 1 509.28 18.00 Tm (Page 3 of 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 7645 >>
+stream
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 735.99 511.28 71.90 re
+B
+0.851 0.365 0.224 rg
+42.00 735.99 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 793.89 Tm (Q10. How does Spring Security order JWT authentication and RateLimitFilter?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 778.39 Tm (JwtAuthenticationFilter runs first so authenticated requests already hold the username in) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 765.59 Tm (SecurityContextHolder. RateLimitFilter executes immediately after, allowing SHORTEN and API_READ limits to track) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 752.79 Tm (authenticated users rather than shared IPs.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 679.89 511.28 59.10 re
+B
+0.118 0.227 0.373 rg
+42.00 679.89 3.50 59.10 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 724.99 Tm (Q11. What XSS risks exist in URL shorteners and how did you stop them?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 709.49 Tm (If an attacker saves javascript:alert\(1\) or data: URIs, redirecting could trigger XSS in clients. Both React) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 696.69 Tm (validation and backend service validation enforce strict http:// and https:// URL schemes.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 610.99 511.28 71.90 re
+B
+0.851 0.365 0.224 rg
+42.00 610.99 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 668.89 Tm (Q12. Why parse User-Agent and Referer in ClickEventListener instead of storing raw strings only?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 653.39 Tm (UserAgentParser normalizes messy browser strings into clean dimensions \(Mobile/Desktop/Tablet,) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 640.59 Tm (iOS/Android/macOS/Windows/Linux, Chrome/Safari/Firefox/Edge, GitHub/Twitter/Direct\) so PostgreSQL GROUP BY) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 627.79 Tm (queries power fast charts.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 554.89 511.28 59.10 re
+B
+0.118 0.227 0.373 rg
+42.00 554.89 3.50 59.10 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 599.99 Tm (Q13. How does server-side pagination scale when a user creates 10,000+ links?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 584.49 Tm (Instead of loading all links into memory and Java arrays, /api/urls/myurls uses Spring Pageable + composite) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 571.69 Tm (indexes on \(user_id, createdDate DESC\), alongside a 350ms debounced frontend search box.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 485.99 511.28 71.90 re
+B
+0.851 0.365 0.224 rg
+42.00 485.99 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 543.89 Tm (Q14. How did you fix Demo Sandbox login transaction errors on Neon PostgreSQL?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 528.39 Tm (Wrapping optional sample-link seeding in try/catch inside an outer @Transactional method caused) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 515.59 Tm (UnexpectedRollbackException if an inner SQL error happened. Removing outer @Transactional from) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 502.79 Tm (loginAsDemoUser\(\) and adding race-safe re-lookup makes demo login resilient.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 403.59 511.28 85.40 re
+B
+0.118 0.227 0.373 rg
+42.00 403.59 3.50 85.40 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 474.99 Tm (Q15. Why add server.forward-headers-strategy=framework and server.port=${PORT:8080} for) Tj ET
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 461.49 Tm (Render?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 445.99 Tm (Render injects a dynamic PORT and terminates HTTPS at a reverse proxy. Dynamic port binding prevents) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 433.19 Tm (health-check failures, while forward-headers let Spring read X-Forwarded-Proto \(https QR links\) and) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 420.39 Tm (X-Forwarded-For \(real client IP limits\).) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 334.69 511.28 71.90 re
+B
+0.851 0.365 0.224 rg
+42.00 334.69 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 392.59 Tm (Q16. Why does WarpURL use a multi-stage Dockerfile?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 377.09 Tm (Stage 1 uses eclipse-temurin:25-jdk to run Maven build; Stage 2 copies only app.jar into slim) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 364.29 Tm (eclipse-temurin:25-jre with -XX:MaxRAMPercentage=75.0, avoiding Maven/JDK bloat and protecting 512MB cloud) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 351.49 Tm (containers from OOM.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 278.59 511.28 59.10 re
+B
+0.118 0.227 0.373 rg
+42.00 278.59 3.50 59.10 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 323.69 Tm (Q17. What causes 404 on React /dashboard refresh in Vercel and how does vercel.json fix it?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 308.19 Tm (Vercel's static CDN tries to find a /dashboard HTML file on disk unless told otherwise. vercel.json rewrites all) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 295.39 Tm (routes cleanly to /index.html so React Router handles client routes on reload.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 209.69 511.28 71.90 re
+B
+0.851 0.365 0.224 rg
+42.00 209.69 3.50 71.90 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 267.59 Tm (Q18. Why handle HTTP 429 inside an Axios response interceptor on the frontend?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 252.09 Tm (Reading Retry-After centrally inside client.js displays one clean deduplicated cooldown toast \(id:) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 239.29 Tm (warp-rate-limit\) and sets err.isRateLimited=true so individual modals/buttons don't stack duplicate error) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 226.49 Tm (banners.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 153.59 511.28 59.10 re
+B
+0.118 0.227 0.373 rg
+42.00 153.59 3.50 59.10 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 198.69 Tm (Q19. Why generate QR codes on the backend with ZXing instead of only client-side?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 183.19 Tm (Backend ZXing generation guarantees crisp vector SVG & PNG binary downloads, enforces size bounds) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 170.39 Tm ([120-1024px], protects ownership, and sends HTTP Cache-Control: max-age=1d headers.) Tj ET
+1.000 1.000 1.000 rg
+0.7 w
+0.867 0.839 0.792 RG
+42.00 97.49 511.28 59.10 re
+B
+0.851 0.365 0.224 rg
+42.00 97.49 3.50 59.10 re
+f
+BT /F2 9.8 Tf 0.110 0.098 0.090 rg 1 0 0 1 53.00 142.59 Tm (Q20. How would you migrate WarpURL from single-node Caffeine to 10M daily clicks?) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 127.09 Tm (Replace local Caffeine and TokenBuckets with Redis Cluster, stream telemetry events into Kafka/RabbitMQ with) Tj ET
+BT /F1 9.3 Tf 0.341 0.325 0.306 rg 1 0 0 1 53.00 114.29 Tm (batched PostgreSQL inserts, add read replicas for analytics queries, and partition click_event by date.) Tj ET
+0.6 w
+0.867 0.839 0.792 RG
+42.00 30.00 m
+553.28 30.00 l
+S
+BT /F1 8 Tf 0.471 0.443 0.424 rg 1 0 0 1 42.00 18.00 Tm (WarpURL System Architecture & Interview Guide) Tj ET
+BT /F1 8 Tf 0.471 0.443 0.424 rg 1 0 0 1 509.28 18.00 Tm (Page 4 of 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000143 00000 n 
+0000000240 00000 n 
+0000000342 00000 n 
+0000000437 00000 n 
+0000008495 00000 n 
+0000008647 00000 n 
+0000017636 00000 n 
+0000017788 00000 n 
+0000025059 00000 n 
+0000025213 00000 n 
+0000032911 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+33065
+%%EOF
